@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Astraa — Launching 01 Jan 2027</title>
+  <meta name="description" content="Tech Astraa by Sarthak — AI automation, custom logic, live dashboards, and animated web systems launching 01 Jan 2027." />
+  <meta name="theme-color" content="#3A0F34" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <meta property="og:title" content="Tech Astraa — Launching 01 Jan 2027" />
+  <meta property="og:description" content="Bring any business problem and get a working AI &amp; automation system." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sarthak-tech97.github.io/Tech-Astraa/" />
+  <meta property="og:image" content="https://sarthak-tech97.github.io/Tech-Astraa/sarthak.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aubergine: '#3A0F34',
+            darkaubergine: '#1E071B',
+            mutedaubergine: '#522B4C',
+            marigold: '#D98200',
+            brightmarigold: '#F09C12',
+            deepgold: '#B86E00',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased relative kinetic-grid">
+  <!-- AUTO RIBBON-CUT & LAUNCH BLAST OVERLAY -->
+  <div id="launch-intro" aria-label="Tech Astraa Launch Intro">
+    <div class="intro-door intro-door-left"></div>
+    <div class="intro-door intro-door-right"></div>
+
+    <div class="intro-shake-wrap absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="ribbon-vert"></div>
+      <div class="ribbon-half ribbon-left"></div>
+      <div class="ribbon-half ribbon-right"></div>
+
+      <div id="ribbon-knot" class="flex items-center justify-center">
+        <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+          <div class="absolute -left-5 w-14 h-12 rounded-full bg-aubergine border-2 border-brightmarigold shadow-lg -rotate-12"></div>
+          <div class="absolute -right-5 w-14 h-12 rounded-full bg-aubergine border-2 border-brightmarigold shadow-lg rotate-12"></div>
+          <div class="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl rotate-45 bg-gradient-to-br from-[#F09C12] to-[#B86E00] border-2 border-white shadow-xl flex items-center justify-center">
+            <span class="-rotate-45 font-display font-bold text-darkaubergine text-sm sm:text-base">TA</span>
+          </div>
+        </div>
+      </div>
+
+      <svg id="intro-scissors" width="84" height="64" viewBox="0 0 84 64" fill="none" aria-hidden="true">
+        <g class="scissor-blade-top">
+          <path d="M36 32L76 18C79 17 80 21 77 23L40 34Z" fill="#D98200" stroke="#3A0F34" stroke-width="2" />
+          <circle cx="18" cy="20" r="9.5" stroke="#3A0F34" stroke-width="4" fill="#F6F8FA" />
+          <path d="M26 24L38 31" stroke="#3A0F34" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+        <g class="scissor-blade-bot">
+          <path d="M36 32L76 46C79 47 80 43 77 41L40 30Z" fill="#F09C12" stroke="#3A0F34" stroke-width="2" />
+          <circle cx="18" cy="44" r="9.5" stroke="#3A0F34" stroke-width="4" fill="#F6F8FA" />
+          <path d="M26 40L38 33" stroke="#3A0F34" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+        <circle cx="38" cy="32" r="3.5" fill="#FFFFFF" stroke="#3A0F34" stroke-width="2" />
+      </svg>
+
+      <div id="boom-ring"></div>
+
+      <div id="boom-banner" class="absolute inset-x-4 text-center max-w-xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-aubergine text-brightmarigold px-4 py-1.5 rounded-full border border-brightmarigold/60 shadow-lg mb-4">
+          <span class="w-2 h-2 rounded-full bg-brightmarigold animate-pulse"></span>
+          <span class="font-mono text-[11px] font-bold tracking-widest uppercase">01 • 01 • 2027</span>
+        </div>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl leading-[1.06] text-aubergine tracking-tight">
+          LAUNCHING<br />
+          <span class="serif-accent text-5xl sm:text-7xl">Tech Astraa</span><br />
+          <span class="text-3xl sm:text-5xl tracking-widest">SOON</span>
+        </h2>
+      </div>
+    </div>
+
+    <canvas id="burst-canvas" aria-hidden="true"></canvas>
+    <button type="button" onclick="finishIntroNow()" class="absolute top-4 right-4 z-20 glass-pill tap-soft px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold text-aubergine">
+      Skip ✕
+    </button>
+  </div>
+
+  <!-- Side-Only Ambient Light Beams -->
+  <div class="beam-line beam-1" aria-hidden="true"></div>
+  <div class="beam-line beam-2" aria-hidden="true"></div>
+
+  <!-- Floating Capsule Navbar + Mobile 3-Dot Dropdown -->
+  <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4">
+    <nav class="max-w-5xl mx-auto glass-pill rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between gap-2 relative">
+      <a href="index.html" class="bg-aubergine text-white px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2 shadow-sm border border-[#D98200]/50 active:scale-95 transition shrink-0">
+        <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-brightmarigold animate-pulse"></span>
+        <span class="font-display font-bold tracking-wider text-xs sm:text-sm">TECH <span class="font-serif italic font-semibold text-sm sm:text-base text-brightmarigold">Astraa</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-2 text-sm font-semibold text-aubergine/85">
+        <a href="index.html" data-page="index.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Home</a>
+        <a href="systems.html" data-page="systems.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Systems</a>
+        <a href="demo.html" data-page="demo.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Live Demo</a>
+        <a href="drops.html" data-page="drops.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Drops</a>
+        <a href="pricing.html" data-page="pricing.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Pricing</a>
+        <a href="founder.html" data-page="founder.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Founder</a>
+      </div>
+
+      <!-- Right Controls: Desktop CTA + Mobile 3-Dot Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="pricing.html" class="hidden sm:inline-flex btn-marigold text-xs sm:text-sm font-bold px-4 py-2 rounded-full items-center gap-1">
+          <span>Start a Project</span><span>→</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu-dropdown"
+          class="md:hidden w-10 h-10 rounded-full bg-white/90 border border-aubergine/15 flex items-center justify-center text-aubergine tap-soft">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu-dropdown" class="mobile-menu-dropdown md:hidden absolute top-[calc(100%+10px)] right-1 w-56 glass-panel rounded-3xl p-2 border border-marigold/40 shadow-xl">
+        <a href="index.html" data-page="index.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Home</a>
+        <a href="systems.html" data-page="systems.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Systems</a>
+        <a href="demo.html" data-page="demo.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Live Demo</a>
+        <a href="drops.html" data-page="drops.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Drops</a>
+        <a href="pricing.html" data-page="pricing.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Pricing</a>
+        <a href="founder.html" data-page="founder.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Founder</a>
+        <div class="border-t border-aubergine/10 mt-1.5 pt-1.5">
+          <a href="pricing.html" class="btn-marigold block text-center px-4 py-2.5 rounded-full text-xs font-bold">Start a Project →</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CLEAN HOME HERO -->
+    <section class="relative z-10 pt-28 pb-8 md:pt-36 md:pb-12 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full mb-5 border border-marigold/45 reveal">
+          <span class="w-2 h-2 rounded-full bg-marigold animate-pulse"></span>
+          <span id="hero-status-label" class="font-mono text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-aubergine">
+            LAUNCHING 01.01.2027 • FIRST 5 BUSINESSES SPECIAL OFFER
+          </span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.07] text-aubergine mb-4 reveal">
+          Automate the Grind.<br />
+          <span class="serif-accent">Scale</span> Your Business.
+        </h1>
+
+        <p class="max-w-xl mx-auto text-sm sm:text-lg text-mutedaubergine font-medium leading-relaxed mb-7 reveal">
+          Bring any business problem—get a clean AI, automation, dashboard, or animated web system built to run 24×7.
+        </p>
+
+        <!-- Live Countdown + Launch Slots -->
+        <div class="max-w-xl mx-auto glass-panel rounded-3xl p-4 sm:p-5 mb-7 border border-marigold/40 reveal">
+          <div class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-mutedaubergine mb-3" id="countdown-heading">
+            Countdown to 01 Jan 2027
+          </div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-4">
+            <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+              <div id="cd-days" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+              <div class="font-mono text-[9px] sm:text-[10px] uppercase text-brightmarigold mt-1">Days</div>
+            </div>
+            <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+              <div id="cd-hours" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+              <div class="font-mono text-[9px] sm:text-[10px] uppercase text-brightmarigold mt-1">Hours</div>
+            </div>
+            <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+              <div id="cd-mins" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+              <div class="font-mono text-[9px] sm:text-[10px] uppercase text-brightmarigold mt-1">Mins</div>
+            </div>
+            <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+              <div id="cd-secs" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+              <div class="font-mono text-[9px] sm:text-[10px] uppercase text-brightmarigold mt-1">Secs</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-white/85 rounded-2xl px-3.5 py-2.5 border border-aubergine/10">
+            <span class="font-mono text-[11px] font-bold text-aubergine">
+              Launch Offer Slots: <span id="slots-text" class="text-deepgold">5 / 5 Open</span>
+            </span>
+            <div id="slots-dots" class="flex items-center gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Quick Page Shortcuts -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 reveal">
+          <a href="demo.html" class="btn-marigold w-full sm:w-auto font-bold text-sm sm:text-base px-7 py-3.5 rounded-full flex items-center justify-center gap-2">
+            <span>Try Live Demo</span><span>→</span>
+          </a>
+          <a href="systems.html" class="glass-pill tap-soft w-full sm:w-auto font-bold text-sm sm:text-base text-aubergine px-7 py-3.5 rounded-full hover:bg-white flex items-center justify-center gap-2">
+            <span>Explore Systems</span><span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW YEAR 2027 RUNNING TOMMY MASCOT ANIMATION -->
+    <section class="relative z-10 py-6">
+      <div class="tommy-stage">
+        <div class="tommy-runner">
+          <div class="tommy-bob flex items-center gap-2 bg-white/95 border border-marigold/50 rounded-full px-3.5 py-2 shadow-md">
+            <span class="text-2xl" aria-hidden="true">🐶</span>
+            <div class="leading-tight whitespace-nowrap">
+              <div class="font-display font-bold text-xs text-aubergine">Happy New Year 2027! 🎉</div>
+              <div class="font-mono text-[9px] text-deepgold font-bold">Tech Astraa is Launching Soon…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVING AUBERGINE MARQUEE -->
+    <div class="relative z-10 marquee-shell py-3 sm:py-3.5 my-2">
+      <div class="marquee-track font-mono text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white">
+        <div class="flex items-center gap-7 pr-7">
+          <span class="text-brightmarigold">01.01.2027 DROP</span><span>•</span>
+          <span>CUSTOM AI LOGIC</span><span>•</span>
+          <span class="text-brightmarigold">PARCHI-KILLER PDF</span><span>•</span>
+          <span>SHOWROOM AUTOPILOT</span><span>•</span>
+          <span class="text-brightmarigold">CAPTION STUDIO</span><span>•</span>
+          <span>WHATSAPP AUTO-BOTS</span><span>•</span>
+        </div>
+        <div class="flex items-center gap-7 pr-7" aria-hidden="true">
+          <span class="text-brightmarigold">01.01.2027 DROP</span><span>•</span>
+          <span>CUSTOM AI LOGIC</span><span>•</span>
+          <span class="text-brightmarigold">PARCHI-KILLER PDF</span><span>•</span>
+          <span>SHOWROOM AUTOPILOT</span><span>•</span>
+          <span class="text-brightmarigold">CAPTION STUDIO</span><span>•</span>
+          <span>WHATSAPP AUTO-BOTS</span><span>•</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER: UNIFORM 4 OUTLINE ICONS -->
+  <footer class="ta-studio-wrap">
+  <div class="ta-studio-card">
+    <!-- Top Row: Big Hook + Direct WhatsApp -->
+    <div class="ta-studio-top">
+      <div>
+        <div class="ta-studio-badge">● AVAILABLE FOR NEW PROJECTS</div>
+        <h3 class="ta-studio-heading">Let’s build your <span>system.</span></h3>
+      </div>
+      <a href="https://wa.me/919720328225?text=Hi%20Sarthak!%20I%20visited%20Tech%20Astraa%20and%20want%20to%20build%20a%20system."
+         target="_blank" rel="noopener noreferrer" class="ta-studio-wa">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.41-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+        </svg>
+        <span>+91 9720328225</span>
+      </a>
+    </div>
+
+    <!-- Middle Row: Location + Horizontal Icon Circles -->
+    <div class="ta-studio-mid">
+      <div class="ta-studio-meta">
+        <span>Kurawali, Mainpuri, UP</span>
+        <span class="ta-dot">•</span>
+        <span>© 2026 Sarthak Yadav</span>
+      </div>
+
+      <div class="ta-studio-icons">
+        <!-- Email -->
+        <a href="mailto:sarthakyadav8225@gmail.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://instagram.com/techastraa" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <!-- Telegram -->
+        <a href="https://t.me/techastraa" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+            <path d="M21.93 4.62a1.2 1.2 0 0 0-1.22-.22L2.94 11.27a1.15 1.15 0 0 0 .06 2.17l4.53 1.48 1.76 5.47a1 1 0 0 0 1.72.37l2.58-2.66 4.74 3.49a1.2 1.2 0 0 0 1.88-.72l2.9-15.13a1.2 1.2 0 0 0-.18-1.12zM9.2 14.3l8.6-5.43-6.64 6.53-.26 3.04-1.36-4.14z"/>
+          </svg>
+        </a>
+        <!-- Snapchat -->
+        <a href="https://www.snapchat.com/add/tech.astra" target="_blank" rel="noopener noreferrer" title="Snapchat" aria-label="Snapchat">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+            <path d="M12 2.5c-2.9 0-4.9 2.1-4.9 5.3v2.3c-.4.2-1 .1-1.3-.1-.3-.2-.7-.2-.9 0-.3.3-.2.8.2 1 .5.3 1.2.6 1.8.8-.1.9-.6 2.1-2.2 2.8-.4.2-.5.6-.3 1 .2.3.7.5 1.6.7.2 0 .4.2.5.4.1.4.2.8.6.9.5.1 1.1 0 1.7.1.8.1 1.5.7 3.2.7s2.4-.6 3.2-.7c.6-.1 1.2 0 1.7-.1.4-.1.5-.5.6-.9.1-.2.3-.4.5-.4.9-.2 1.4-.4 1.6-.7.2-.4.1-.8-.3-1-1.6-.7-2.1-1.9-2.2-2.8.6-.2 1.3-.5 1.8-.8.4-.2.5-.7.2-1-.2-.2-.6-.2-.9 0-.3.2-.9.3-1.3.1V7.8c0-3.2-2-5.3-4.9-5.3z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Subtle Giant Watermark -->
+    <div class="ta-studio-watermark" aria-hidden="true">TECH ASTRAA</div>
+  </div>
+</footer>
+
+
+
+  <script src="common.js"></script>
+  <script>
+    const LAUNCH_DATE_MS = new Date("2027-01-01T00:00:00+05:30").getTime();
+    const LAUNCH_SLOTS_TOTAL = 5;
+    const LAUNCH_SLOTS_OPEN = 5;
+
+    function renderSlots() {
+      const textEl = document.getElementById("slots-text");
+      const dotsEl = document.getElementById("slots-dots");
+      if (!textEl || !dotsEl) return;
+      textEl.textContent = `${LAUNCH_SLOTS_OPEN} / ${LAUNCH_SLOTS_TOTAL} Open`;
+      let html = "";
+      for (let i = 0; i < LAUNCH_SLOTS_TOTAL; i++) {
+        const open = i < LAUNCH_SLOTS_OPEN;
+        html += `<span class="w-3.5 h-3.5 rounded-full border ${open ? "bg-brightmarigold border-deepgold shadow-sm" : "bg-aubergine/20 border-aubergine/30"}"></span>`;
+      }
+      dotsEl.innerHTML = html;
+    }
+
+    function updateCountdown() {
+      const diff = LAUNCH_DATE_MS - Date.now();
+      const pad = n => String(Math.max(0, n)).padStart(2, "0");
+      if (diff <= 0) {
+        document.getElementById("countdown-heading").textContent = "Tech Astraa is LIVE!";
+        document.getElementById("hero-status-label").textContent = "OFFICIALLY LIVE • FIRST 5 BUSINESSES SPECIAL OFFER";
+        ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      document.getElementById("cd-days").textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById("cd-hours").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById("cd-mins").textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById("cd-secs").textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+
+    renderSlots();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+        let introTimers = [];
+    let confettiRaf = null;
+
+    function clearIntroTimers() {
+      introTimers.forEach(id => clearTimeout(id));
+      introTimers = [];
+    }
+
+    function fireConfettiBurst() {
+      const canvas = document.getElementById("burst-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth, h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const palette = ["#3A0F34", "#D98200", "#F09C12", "#B86E00", "#FFFFFF", "#7B2B6E"];
+      const cx = w / 2, cy = h / 2;
+      const particles = [];
+      const count = w < 640 ? 85 : 130;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 4 + Math.random() * (w < 640 ? 11 : 16);
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - Math.random() * 2.5,
+          w: 5 + Math.random() * 7, h: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.28,
+          color: palette[i % palette.length],
+          alpha: 1
+        });
+      }
+
+      const start = performance.now();
+      function tick(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        for (const p of particles) {
+          p.vx *= 0.965;
+          p.vy = p.vy * 0.97 + 0.24;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (elapsed > 1050) p.alpha = Math.max(0, p.alpha - 0.024);
+          if (p.alpha > 0.02 && p.y < h + 40) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+        if (alive && elapsed < 3400) confettiRaf = requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, w, h);
+      }
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      confettiRaf = requestAnimationFrame(tick);
+    }
+
+    function finishIntroNow() {
+      const intro = document.getElementById("launch-intro");
+      if (!intro) return;
+      clearIntroTimers();
+      intro.classList.add("curtain-open");
+      document.body.style.overflow = "";
+      introTimers.push(setTimeout(() => {
+        intro.classList.add("hidden-intro");
+        if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      }, 760));
+    }
+
+    function playLaunchIntro() {
+      const intro = document.getElementById("launch-intro");
+      if (!intro) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        intro.classList.add("hidden-intro");
+        return;
+      }
+      clearIntroTimers();
+      intro.classList.remove("hidden-intro", "snip-ready", "snip-cut", "intro-boom", "curtain-open");
+      void intro.offsetWidth;
+      document.body.style.overflow = "hidden";
+
+      introTimers.push(setTimeout(() => intro.classList.add("snip-ready"), 420));
+      introTimers.push(setTimeout(() => intro.classList.add("snip-cut"), 950));
+      introTimers.push(setTimeout(() => {
+        intro.classList.add("intro-boom");
+        fireConfettiBurst();
+      }, 1080));
+      introTimers.push(setTimeout(() => finishIntroNow(), 2900));
+    }
+
+    playLaunchIntro();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo — Tech Astraa</title>
+  <meta name="description" content="Try Tech Astraa's live bot flow demo, drag the Before vs After automation slider, and estimate your monthly time savings." />
+  <meta name="theme-color" content="#3A0F34" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aubergine: '#3A0F34',
+            darkaubergine: '#1E071B',
+            mutedaubergine: '#522B4C',
+            marigold: '#D98200',
+            brightmarigold: '#F09C12',
+            deepgold: '#B86E00',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tab-active {
+      background: #3A0F34;
+      color: #FFFFFF;
+      border: 1.5px solid #D98200;
+      box-shadow: 0 6px 16px -6px rgba(58, 15, 52, 0.36);
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+    .tab-active:active { background: #2B0A26; transform: scale(0.97); }
+    .tab-inactive {
+      background: rgba(255, 255, 255, 0.92);
+      color: #3A0F34;
+      border: 1px solid rgba(58, 15, 52, 0.16);
+      box-shadow: 0 4px 12px -6px rgba(58, 15, 52, 0.10);
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+    .tab-inactive:hover { background: #FFFFFF; border-color: rgba(58, 15, 52, 0.30); }
+    .tab-inactive:active { background: rgba(58, 15, 52, 0.10); transform: scale(0.97); }
+
+    .plan-vip {
+      background: linear-gradient(155deg, rgba(255, 252, 245, 0.98) 0%, rgba(255, 255, 255, 0.95) 55%, rgba(252, 244, 228, 0.97) 100%);
+      border: 1.5px solid #D98200;
+      box-shadow: 0 18px 36px -14px rgba(184, 110, 0, 0.18), 0 8px 22px -10px rgba(58, 15, 52, 0.10);
+    }
+
+    .astraa-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(to right, #3A0F34 0%, #D98200 var(--pct, 30%), rgba(58, 15, 52, 0.14) var(--pct, 30%), rgba(58, 15, 52, 0.14) 100%);
+      cursor: pointer;
+    }
+    .astraa-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #3A0F34;
+      border: 3px solid #F09C12;
+      box-shadow: 0 4px 12px rgba(58, 15, 52, 0.30);
+    }
+    .astraa-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #3A0F34;
+      border: 3px solid #F09C12;
+    }
+
+    .compare-stage { --pos: 50%; position: relative; overflow: hidden; border-radius: 24px; }
+    .compare-after-layer { clip-path: inset(0 0 0 var(--pos)); }
+    .compare-divider { left: var(--pos); transform: translateX(-50%); }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bubble-in { animation: bubbleIn 0.22s ease forwards; }
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .t-dot-1 { animation: typingDot 1s infinite 0s; }
+    .t-dot-2 { animation: typingDot 1s infinite 0.16s; }
+    .t-dot-3 { animation: typingDot 1s infinite 0.32s; }
+  </style>
+</head>
+<body class="antialiased relative kinetic-grid">
+
+  <div class="beam-line beam-1" aria-hidden="true"></div>
+  <div class="beam-line beam-2" aria-hidden="true"></div>
+
+  <!-- Floating Capsule Navbar + Mobile 3-Dot Dropdown -->
+  <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4">
+    <nav class="max-w-5xl mx-auto glass-pill rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between gap-2 relative">
+      <a href="index.html" class="bg-aubergine text-white px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2 shadow-sm border border-[#D98200]/50 active:scale-95 transition shrink-0">
+        <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-brightmarigold animate-pulse"></span>
+        <span class="font-display font-bold tracking-wider text-xs sm:text-sm">TECH <span class="font-serif italic font-semibold text-sm sm:text-base text-brightmarigold">Astraa</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-2 text-sm font-semibold text-aubergine/85">
+        <a href="index.html" data-page="index.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Home</a>
+        <a href="systems.html" data-page="systems.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Systems</a>
+        <a href="demo.html" data-page="demo.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Live Demo</a>
+        <a href="drops.html" data-page="drops.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Drops</a>
+        <a href="pricing.html" data-page="pricing.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Pricing</a>
+        <a href="founder.html" data-page="founder.html" class="px-3 py-1.5 rounded-full hover:text-aubergine tap-soft">Founder</a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="pricing.html" class="hidden sm:inline-flex btn-marigold text-xs sm:text-sm font-bold px-4 py-2 rounded-full items-center gap-1">
+          <span>Start a Project</span><span>→</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu-dropdown"
+          class="md:hidden w-10 h-10 rounded-full bg-white/90 border border-aubergine/15 flex items-center justify-center text-aubergine tap-soft">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu-dropdown" class="mobile-menu-dropdown md:hidden absolute top-[calc(100%+10px)] right-1 w-56 glass-panel rounded-3xl p-2 border border-marigold/40 shadow-xl">
+        <a href="index.html" data-page="index.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Home</a>
+        <a href="systems.html" data-page="systems.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Systems</a>
+        <a href="demo.html" data-page="demo.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Live Demo</a>
+        <a href="drops.html" data-page="drops.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Drops</a>
+        <a href="pricing.html" data-page="pricing.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Pricing</a>
+        <a href="founder.html" data-page="founder.html" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-aubergine tap-soft">Founder</a>
+        <div class="border-t border-aubergine/10 mt-1.5 pt-1.5">
+          <a href="pricing.html" class="btn-marigold block text-center px-4 py-2.5 rounded-full text-xs font-bold">Start a Project →</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-28 pb-16 px-4 space-y-14">
+    <!-- 1. LIVE BOT SIMULATOR -->
+    <section class="relative z-10 max-w-5xl mx-auto glass-panel rounded-[30px] p-5 sm:p-10 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <p class="font-mono text-[11px] font-semibold tracking-widest uppercase text-mutedaubergine mb-2">INTERACTIVE DEMO</p>
+          <h1 class="font-display font-bold text-3xl sm:text-4xl text-aubergine mb-3">
+            Try a Live <span class="serif-gold">Bot Flow</span> Right Here.
+          </h1>
+          <p class="text-sm sm:text-base text-mutedaubergine leading-relaxed mb-6">
+            Tap any trigger below to preview how automated replies, PDF receipts, and lead alerts run inside a customer’s phone without manual typing.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5">
+            <button type="button" onclick="triggerBotDemo('price')" class="demo-btn tab-active px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold" data-demo="price">Price?</button>
+            <button type="button" onclick="triggerBotDemo('dairy')" class="demo-btn tab-inactive px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold" data-demo="dairy">Dairy Slip</button>
+            <button type="button" onclick="triggerBotDemo('showroom')" class="demo-btn tab-inactive px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold" data-demo="showroom">Showroom Lead</button>
+          </div>
+          <p class="font-mono text-[11px] text-mutedaubergine">Simulated preview of real WhatsApp &amp; Apps Script workflows.</p>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="w-full max-w-[330px] rounded-[34px] bg-white border-[6px] border-aubergine shadow-[0_24px_50px_-16px_rgba(58,15,52,0.28)] overflow-hidden">
+            <div class="bg-aubergine text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#F09C12] to-[#D98200] text-darkaubergine font-display font-bold text-xs flex items-center justify-center">TA</div>
+                <div class="text-left leading-tight">
+                  <div class="font-display font-bold text-sm">Tech Astraa Bot</div>
+                  <div class="font-mono text-[10px] text-brightmarigold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brightmarigold"></span>
+                    Online • Auto-flow
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-white/75">DEMO</span>
+            </div>
+            <div id="bot-chat-body" class="bg-[#F2F5F7] h-[270px] overflow-y-auto p-3.5 space-y-3"></div>
+            <div class="bg-white border-t border-aubergine/10 px-3 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-mutedaubergine font-medium truncate">Tap a button to send trigger…</span>
+              <span class="w-7 h-7 rounded-full bg-aubergine text-brightmarigold flex items-center justify-center text-xs font-bold shrink-0">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BEFORE VS AFTER DRAG SLIDER -->
+    <section class="relative z-10 max-w-5xl mx-auto">
+      <div class="text-center mb-8 reveal">
+        <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-mutedaubergine mb-2">BEFORE VS AFTER</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-aubergine mb-2">
+          Drag to See the <span class="serif-gold">Shift.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-mutedaubergine max-w-xl mx-auto">
+          Slide across to compare manual daily headaches with a clean Tech Astraa system.
+        </p>
+      </div>
+
+      <div class="glass-panel rounded-[30px] p-3 sm:p-4 reveal">
+        <div id="compare-stage" class="compare-stage min-h-[300px] sm:min-h-[270px] border border-aubergine/12 bg-[#EAEFF3]">
+          <div class="w-full h-full min-h-[300px] sm:min-h-[270px] bg-gradient-to-br from-[#ECE8EC] to-[#E2DCE2] p-5 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-aubergine/12 text-aubergine">BEFORE • Manual Work</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Paper Registers &amp; Excel</div>
+                <p class="text-xs text-mutedaubergine mt-1">Re-typing daily entries &amp; calculating slips by hand.</p>
+              </div>
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Late WhatsApp Replies</div>
+                <p class="text-xs text-mutedaubergine mt-1">Night message seen at 10 AM — lead already moved on.</p>
+              </div>
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Individual PDF Typing</div>
+                <p class="text-xs text-mutedaubergine mt-1">Hours lost preparing farmer or customer bills one by one.</p>
+              </div>
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Scattered Showroom Leads</div>
+                <p class="text-xs text-mutedaubergine mt-1">Enquiries lost across calls, chats, and loose notebooks.</p>
+              </div>
+            </div>
+            <div class="font-mono text-[11px] text-mutedaubergine">Slow follow-ups • High staff effort</div>
+          </div>
+
+          <div class="compare-after-layer absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FFFFFF] to-[#FCF2DE] p-5 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-end gap-2">
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-aubergine text-brightmarigold border border-marigold/50">AFTER • Tech Astraa</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">Live Sheet CRM Sync ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Protected formulas, clean tabs &amp; live lead tracking.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">24×7 Instant Auto-Reply ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Menu, rates &amp; booking sent in seconds on WhatsApp.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">One-Click Batch PDFs ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Individual slips auto-generated into Google Drive.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">Structured Enquiry Flow ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Every EMI, test ride &amp; service lead logged automatically.</p>
+              </div>
+            </div>
+            <div class="font-mono text-[11px] text-right font-semibold text-deepgold">Consistent systems • Less manual work</div>
+          </div>
+
+          <div class="compare-divider absolute top-0 bottom-0 w-[3px] bg-aubergine pointer-events-none z-10">
+            <div class="w-10 h-10 rounded-full bg-aubergine border-2 border-brightmarigold shadow-lg text-white font-mono text-xs font-bold flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">⇆</div>
+          </div>
+
+          <input id="compare-range" type="range" min="8" max="92" value="50" aria-label="Drag to compare manual work versus Tech Astraa automation" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
+        </div>
+        <div class="flex items-center justify-between px-3 pt-3 text-[11px] font-mono text-mutedaubergine">
+          <span>← Drag left for Automated</span>
+          <span>Drag right for Manual →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TIME-SAVED ESTIMATOR -->
+    <section class="relative z-10 max-w-4xl mx-auto plan-vip rounded-[30px] p-6 sm:p-9 reveal">
+      <div class="text-center mb-7">
+        <p class="font-mono text-[11px] font-semibold tracking-widest uppercase text-deepgold mb-2">QUICK ESTIMATOR</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-aubergine mb-2">
+          How Many Hours Could You <span class="serif-gold">Save?</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-mutedaubergine max-w-lg mx-auto">
+          Pick your daily task type and volume to see an approximate monthly time-saving estimate.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-7">
+        <button type="button" onclick="setCalcType('messages')" data-calc="messages" class="calc-pill tab-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold">Messages &amp; Leads</button>
+        <button type="button" onclick="setCalcType('slips')" data-calc="slips" class="calc-pill tab-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-bold">Bills &amp; Dairy Slips</button>
+        <button type="button" onclick="setCalcType('bookings')" data-calc="bookings" class="calc-pill tab-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-bold">Bookings &amp; Registers</button>
+      </div>
+
+      <div class="bg-white/90 rounded-2xl p-5 border border-aubergine/10 mb-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <label for="calc-volume" class="font-display font-bold text-sm sm:text-base text-aubergine">Manual items handled per day</label>
+          <span id="calc-volume-badge" class="font-mono text-sm font-bold bg-aubergine text-brightmarigold px-3 py-1 rounded-full">40 / day</span>
+        </div>
+        <input id="calc-volume" type="range" min="10" max="200" step="5" value="40" class="astraa-range" />
+        <div class="flex justify-between font-mono text-[10px] text-mutedaubergine mt-2">
+          <span>10 / day</span><span>100 / day</span><span>200 / day</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5 bg-aubergine text-white rounded-2xl p-5 text-center border border-marigold/50">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-brightmarigold mb-1">Approx. Monthly Savings</div>
+          <div id="calc-hours" class="font-display font-bold text-4xl sm:text-5xl leading-none">~21 hrs</div>
+          <div class="font-mono text-[10px] text-white/75 mt-2">Estimate based on ~70% typical automation</div>
+        </div>
+        <div class="md:col-span-7 bg-white/95 rounded-2xl p-5 border border-marigold/40 flex flex-col justify-between gap-4">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase text-deepgold mb-1">Recommended Starting System</div>
+            <div id="calc-rec-title" class="font-display font-bold text-lg sm:text-xl text-aubergine">WhatsApp &amp; AI Bots</div>
+            <p id="calc-rec-desc" class="text-xs sm:text-sm text-mutedaubergine mt-1 leading-relaxed">
+              Keyword replies, pricing menus, and automatic lead capture straight into your Sheet.
+            </p>
+          </div>
+          <button type="button" onclick="sendCalcToWhatsApp()" class="btn-marigold w-full sm:w-auto self-start px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm">
+            Build This on WhatsApp →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: UNIFORM 4 OUTLINE ICONS -->
+  <footer class="relative z-20 pt-8 pb-12 px-4 text-center border-t border-aubergine/10 bg-[#DDE3E8]/60 backdrop-blur-sm">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-center gap-4 mb-5">
+        <a href="https://instagram.com/techastraa" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect width="18" height="18" x="3" y="3" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a href="https://t.me/techastraa" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 4L3 11.2l6.6 2.5L17 7.5l-5.2 7.6V20l3.2-3.1 4.2 3.1L21 4z" />
+          </svg>
+        </a>
+        <a href="https://wa.me/919720328225" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.8 19.6L3 21z" />
+            <path d="M9.2 8.8c.2-.3.5-.3.7-.1l1 1.2c.2.2.1.5-.1.7l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.7-.1l1.2 1c.2.2.2.5-.1.7-.5.5-1.2.7-1.9.5-1.3-.3-2.7-1.3-3.7-2.6-1-1.3-1.4-2.5-1.1-3.6z" stroke-width="1.5" />
+          </svg>
+        </a>
+        <a href="mailto:sarthakyadav8225@gmail.com" aria-label="Email" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect width="18" height="14" x="3" y="5" rx="2.5" />
+            <path d="m3.5 6.5 8.5 6.2 8.5-6.2" />
+          </svg>
+        </a>
+      </div>
+      <p class="text-xs text-mutedaubergine font-medium">
+        © <span id="copyright-year">2026</span> Tech Astraa • All Rights Reserved • Built in Uttar Pradesh
+      </p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    const WHATSAPP_NUMBER = "919720328225";
+
+    const BOT_DEMOS = {
+      price: {
+        user: "Price?",
+        reply: "Hi! Tech Astraa starting plans:\n• WA Auto-Reply Bot: ₹1,999\n• Smart Dairy Sheet: ₹1,499\n• Custom Sheet CRM: ₹3,499\n• Custom AI Logic: ₹2,999+\n\nVisit Pricing page or WhatsApp us!"
+      },
+      dairy: {
+        user: "Dairy Slip",
+        reply: "Batch Run Complete ✓\n• 85 farmer milk slips converted to PDF\n• Saved inside Google Drive folder\n• Sample: Kisan #14 — Total ₹4,280 (Ready to send on WhatsApp)"
+      },
+      showroom: {
+        user: "Showroom Lead",
+        reply: "New Enquiry Alert (Sample)\n• Source: Animated Showroom Site\n• Option: EMI + Exchange\n• Status: Saved to Google Sheet 'Leads' tab ✓"
+      }
+    };
+    let botTimer = null;
+
+    function triggerBotDemo(key) {
+      const flow = BOT_DEMOS[key];
+      const chat = document.getElementById("bot-chat-body");
+      if (!flow || !chat) return;
+      document.querySelectorAll(".demo-btn").forEach(btn => {
+        btn.className = `demo-btn ${btn.dataset.demo === key ? "tab-active" : "tab-inactive"} px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold`;
+      });
+      if (botTimer) clearTimeout(botTimer);
+      chat.innerHTML = `
+        <div class="flex justify-end bubble-in">
+          <div class="bg-aubergine text-white text-xs px-3.5 py-2 rounded-2xl rounded-tr-sm max-w-[82%] shadow-sm font-medium">${flow.user}</div>
+        </div>
+        <div id="bot-typing" class="flex justify-start bubble-in">
+          <div class="bg-white border border-aubergine/10 px-3.5 py-2.5 rounded-2xl rounded-tl-sm flex items-center gap-1 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-marigold t-dot-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-marigold t-dot-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-marigold t-dot-3"></span>
+          </div>
+        </div>`;
+      botTimer = setTimeout(() => {
+        const typing = document.getElementById("bot-typing");
+        if (typing) typing.remove();
+        const msg = document.createElement("div");
+        msg.className = "flex justify-start bubble-in";
+        msg.innerHTML = `<div class="bg-white border border-marigold/40 text-aubergine text-[11.5px] leading-relaxed px-3.5 py-2.5 rounded-2xl rounded-tl-sm max-w-[88%] shadow-sm whitespace-pre-line font-medium"></div>`;
+        msg.firstChild.textContent = flow.reply;
+        chat.appendChild(msg);
+        chat.scrollTop = chat.scrollHeight;
+      }, 450);
+    }
+
+    const stage = document.getElementById("compare-stage");
+    const range = document.getElementById("compare-range");
+    if (stage && range) {
+      const sync = () => stage.style.setProperty("--pos", `${range.value}%`);
+      range.addEventListener("input", sync);
+      sync();
+    }
+
+    const CALC_PROFILES = {
+      messages: { label: "Messages & Leads", minsEach: 1.5, recTitle: "WhatsApp & AI Bots", recDesc: "Instant menus, pricing replies, and automatic lead capture straight into Google Sheets." },
+      slips: { label: "Bills & Dairy Slips", minsEach: 2.5, recTitle: "Parchi-Killer / Smart Dairy Suite", recDesc: "Protected formulas plus one-click batch PDF slip generation saved directly in Google Drive." },
+      bookings: { label: "Bookings & Registers", minsEach: 2.0, recTitle: "Custom Sheet CRM & Booking Bot", recDesc: "Replace paper registers with slot booking, live daily sheets, and automated follow-up alerts." }
+    };
+    let activeCalcKey = "messages";
+
+    function updateCalculator() {
+      const slider = document.getElementById("calc-volume");
+      if (!slider) return;
+      const count = Number(slider.value);
+      const pct = ((count - Number(slider.min)) / (Number(slider.max) - Number(slider.min))) * 100;
+      slider.style.setProperty("--pct", `${pct}%`);
+      const p = CALC_PROFILES[activeCalcKey];
+      const monthlyHrs = Math.round((count * p.minsEach * 0.7 * 30) / 60);
+      document.getElementById("calc-volume-badge").textContent = `${count} / day`;
+      document.getElementById("calc-hours").textContent = `~${monthlyHrs} hrs`;
+      document.getElementById("calc-rec-title").textContent = p.recTitle;
+      document.getElementById("calc-rec-desc").textContent = p.recDesc;
+    }
+
+    function setCalcType(key) {
+      activeCalcKey = key;
+      document.querySelectorAll(".calc-pill").forEach(btn => {
+        btn.className = `calc-pill ${btn.dataset.calc === key ? "tab-active" : "tab-inactive"} px-4 py-2 rounded-full text-xs sm:text-sm font-bold`;
+      });
+      updateCalculator();
+    }
+
+    function sendCalcToWhatsApp() {
+      const count = document.getElementById("calc-volume").value;
+      const p = CALC_PROFILES[activeCalcKey];
+      const hrs = document.getElementById("calc-hours").textContent;
+      const text = `Hi Sarthak! I tried the Tech Astraa Estimator:\n\n- Task Type: ${p.label}\n- Daily Volume: ~${count}/day\n- Estimated Time Saved: ${hrs}/month\n- Suggested System: ${p.recTitle}\n\nPlease share how we can build this!`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("calc-volume").addEventListener("input", updateCalculator);
+    triggerBotDemo("price");
+    updateCalculator();
+  </script>
+</body>
+</html>
