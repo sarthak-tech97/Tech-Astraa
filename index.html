@@ -3,14 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tech Astraa — AI Automation, Voice Bots & Animated Web Systems</title>
-  <meta name="description" content="Smart AI voice bots, automated WhatsApp flows, live dashboards, and high-converting animated websites built by Sarthak at Tech Astraa." />
+  <title>Tech Astraa — AI Automation, Custom Logic &amp; Animated Web Systems</title>
+  <meta name="description" content="Bring any business problem and get a working AI, automation, dashboard, or animated web system built by Sarthak at Tech Astraa." />
+  <meta name="theme-color" content="#3A0F34" />
   <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- Social Share Preview -->
+  <meta property="og:title" content="Tech Astraa — Launching 01 Jan 2027" />
+  <meta property="og:description" content="Custom AI logic, WhatsApp &amp; n8n workflows, live dashboards, AI voice calling, and animated websites built by Sarthak from Uttar Pradesh." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sarthak-tech97.github.io/Tech-Astraa/" />
+  <meta property="og:image" content="https://sarthak-tech97.github.io/Tech-Astraa/sarthak.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,9 +33,9 @@
             aubergine: '#3A0F34',
             darkaubergine: '#1E071B',
             mutedaubergine: '#522B4C',
-            marigold: '#FF9E00',
-            brightmarigold: '#FFAE19',
-            deepgold: '#EAAA00',
+            marigold: '#D98200',
+            brightmarigold: '#F09C12',
+            deepgold: '#B86E00',
           },
           fontFamily: {
             display: ['"Space Grotesk"', 'sans-serif'],
@@ -42,16 +51,17 @@
   <style>
     :root {
       --bg-base: #DDE3E8;
-      --bg-light: #ECF0F3;
       --aubergine: #3A0F34;
+      --aubergine-pressed: #2B0A26;
       --dark-aubergine: #1E071B;
-      --marigold: #FF9E00;
-      --bright-marigold: #FFAE19;
+      --amber: #D98200;
+      --amber-light: #F09C12;
+      --amber-deep: #B86E00;
     }
 
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -60,7 +70,37 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Kinetic Editorial Grid Background */
+    ::selection {
+      background: rgba(217, 130, 0, 0.26);
+      color: #1E071B;
+    }
+
+    /* Clean Tap & Focus (No default blue/neon flash) */
+    a, button, [role="button"], input, textarea, select {
+      -webkit-tap-highlight-color: rgba(58, 15, 52, 0.14);
+      touch-action: manipulation;
+    }
+    a:focus, button:focus, [role="button"]:focus, input:focus, textarea:focus, select:focus {
+      outline: none;
+    }
+    a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid rgba(217, 130, 0, 0.78);
+      outline-offset: 2px;
+    }
+    button, nav a {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tap-soft {
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .tap-soft:active {
+      transform: scale(0.97);
+      background-color: rgba(58, 15, 52, 0.08);
+    }
+
+    /* Kinetic Editorial Grid */
     .kinetic-grid {
       background-size: 84px 84px;
       background-image:
@@ -68,20 +108,19 @@
         linear-gradient(to bottom, rgba(58, 15, 52, 0.03) 1px, transparent 1px);
     }
 
-    /* Sliding Ambient Marigold Light Beams */
+    /* Side-only Ambient Beams (Never cross center footer) */
     .beam-line {
       position: fixed;
       top: -120px;
       width: 2px;
       height: 140px;
-      background: linear-gradient(to bottom, transparent, rgba(255, 158, 0, 0.6), transparent);
+      background: linear-gradient(to bottom, transparent, rgba(217, 130, 0, 0.34), transparent);
       pointer-events: none;
       z-index: 1;
       animation: slideBeam 9s linear infinite;
     }
-    .beam-1 { left: 16%; animation-delay: 0s; }
-    .beam-2 { left: 50%; animation-delay: 3.2s; }
-    .beam-3 { left: 84%; animation-delay: 6s; }
+    .beam-1 { left: 11%; animation-delay: 0s; }
+    .beam-2 { left: 89%; animation-delay: 4.2s; }
 
     @keyframes slideBeam {
       0% { transform: translateY(-150px); opacity: 0; }
@@ -90,109 +129,337 @@
       100% { transform: translateY(115vh); opacity: 0; }
     }
 
-    /* Frosted Ice-Silver Glassmorphism Cards */
+    /* Opening Auto Ribbon-Cut + Blast + Confetti Overlay */
+    #launch-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow: hidden;
+    }
+    #launch-intro.curtain-open { pointer-events: none; }
+    #launch-intro.hidden-intro { display: none !important; }
+
+    .intro-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.4%;
+      background: radial-gradient(circle at center, #F5F7FA 0%, #DDE3E8 75%, #CFD8E0 100%);
+      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .intro-door-left { left: 0; border-right: 1px solid rgba(58, 15, 52, 0.12); }
+    .intro-door-right { right: 0; border-left: 1px solid rgba(58, 15, 52, 0.12); }
+    #launch-intro.curtain-open .intro-door-left { transform: translateX(-102%); }
+    #launch-intro.curtain-open .intro-door-right { transform: translateX(102%); }
+
+    .intro-shake-wrap { z-index: 5; transition: opacity 0.3s ease; }
+    #launch-intro.curtain-open .intro-shake-wrap { opacity: 0; }
+    #launch-intro.intro-boom .intro-shake-wrap { animation: microShake 0.34s ease-out; }
+    @keyframes microShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 4px); }
+      40% { transform: translate(6px, -5px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(3px, 2px); }
+    }
+
+    .ribbon-vert {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 40px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #2B0A26 0%, #4E1846 50%, #2B0A26 100%);
+      box-shadow: inset 2.5px 0 0 #D98200, inset -2.5px 0 0 #D98200, 0 0 24px rgba(58, 15, 52, 0.25);
+      transition: transform 0.5s ease, opacity 0.4s ease;
+      z-index: 2;
+    }
+    #launch-intro.snip-cut .ribbon-vert,
+    #launch-intro.intro-boom .ribbon-vert {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(0.84);
+    }
+
+    .ribbon-half {
+      position: absolute;
+      top: 50%;
+      width: 51%;
+      height: 48px;
+      margin-top: -24px;
+      background: linear-gradient(180deg, #2B0A26 0%, #4E1846 50%, #2B0A26 100%);
+      border-top: 3px solid #D98200;
+      border-bottom: 3px solid #D98200;
+      box-shadow: 0 10px 28px rgba(30, 7, 27, 0.30);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+      z-index: 3;
+    }
+    .ribbon-left { left: 0; transform-origin: left center; }
+    .ribbon-right { right: 0; transform-origin: right center; }
+    #launch-intro.snip-cut .ribbon-left { transform: translateX(-18%) rotate(-6deg); }
+    #launch-intro.snip-cut .ribbon-right { transform: translateX(18%) rotate(6deg); }
+    #launch-intro.intro-boom .ribbon-left { transform: translateX(-115%) rotate(-12deg); opacity: 0; }
+    #launch-intro.intro-boom .ribbon-right { transform: translateX(115%) rotate(12deg); opacity: 0; }
+
+    #ribbon-knot {
+      position: relative;
+      z-index: 4;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    #launch-intro.snip-cut #ribbon-knot { transform: scale(1.12) rotate(8deg); }
+    #launch-intro.intro-boom #ribbon-knot { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+
+    #intro-scissors {
+      position: absolute;
+      z-index: 6;
+      top: 50%;
+      left: 50%;
+      transform: translate(-180px, -32px) rotate(-14deg);
+      opacity: 0;
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      filter: drop-shadow(0 8px 16px rgba(30, 7, 27, 0.26));
+    }
+    .scissor-blade-top, .scissor-blade-bot {
+      transform-origin: 38px 32px;
+      transition: transform 0.16s ease-in;
+    }
+    #launch-intro.snip-ready #intro-scissors { opacity: 1; transform: translate(-68px, -32px) rotate(0deg); }
+    #launch-intro.snip-ready .scissor-blade-top { transform: rotate(-16deg); }
+    #launch-intro.snip-ready .scissor-blade-bot { transform: rotate(16deg); }
+    #launch-intro.snip-cut #intro-scissors { opacity: 1; transform: translate(-36px, -32px) rotate(0deg); }
+    #launch-intro.snip-cut .scissor-blade-top { transform: rotate(4deg); }
+    #launch-intro.snip-cut .scissor-blade-bot { transform: rotate(-4deg); }
+    #launch-intro.intro-boom #intro-scissors { opacity: 0; transform: translate(-36px, -110px) rotate(-22deg) scale(0.75); }
+
+    #boom-ring {
+      position: absolute;
+      z-index: 4;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 5px solid #D98200;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #launch-intro.intro-boom #boom-ring { animation: ringBlast 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes ringBlast {
+      0% { opacity: 0.95; transform: scale(0.4); border-width: 10px; }
+      100% { opacity: 0; transform: scale(22); border-width: 1px; }
+    }
+
+    #boom-banner {
+      z-index: 7;
+      opacity: 0;
+      transform: scale(0.78) translateY(16px);
+      transition: opacity 0.4s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #launch-intro.intro-boom #boom-banner { opacity: 1; transform: scale(1) translateY(0); }
+
+    #burst-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* Moving Aubergine Marquee Ribbon */
+    .marquee-shell {
+      background: #3A0F34;
+      border-top: 1.5px solid #D98200;
+      border-bottom: 1.5px solid #D98200;
+      overflow: hidden;
+      box-shadow: 0 10px 26px -12px rgba(58, 15, 52, 0.42);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-shell:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Glass Panels & Pills */
     .glass-panel {
-      background: rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.80);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 18px 42px -15px rgba(58, 15, 52, 0.08), 0 4px 12px -2px rgba(58, 15, 52, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 16px 38px -15px rgba(58, 15, 52, 0.09), 0 4px 12px -2px rgba(58, 15, 52, 0.03);
     }
-
     .glass-pill {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(58, 15, 52, 0.08);
-      box-shadow: 0 8px 24px -10px rgba(58, 15, 52, 0.1);
+      border: 1px solid rgba(58, 15, 52, 0.12);
+      box-shadow: 0 6px 20px -10px rgba(58, 15, 52, 0.10);
     }
 
-    /* VIP Flagship Card — Pearl Ice-Silver Glass + Marigold Royal Glow */
+    /* Active / Inactive Category Tabs */
+    .tab-active {
+      background: #3A0F34;
+      color: #FFFFFF;
+      border: 1.5px solid #D98200;
+      box-shadow: 0 6px 16px -6px rgba(58, 15, 52, 0.36);
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tab-active:active { background: #2B0A26; transform: scale(0.97); }
+
+    .tab-inactive {
+      background: rgba(255, 255, 255, 0.92);
+      color: #3A0F34;
+      border: 1px solid rgba(58, 15, 52, 0.16);
+      box-shadow: 0 4px 12px -6px rgba(58, 15, 52, 0.10);
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .tab-inactive:hover { background: #FFFFFF; border-color: rgba(58, 15, 52, 0.30); }
+    .tab-inactive:active { background: rgba(58, 15, 52, 0.10); border-color: rgba(58, 15, 52, 0.32); transform: scale(0.97); }
+
+    /* VIP Flagship Card */
     .plan-vip {
-      background: linear-gradient(155deg, rgba(255, 252, 245, 0.96) 0%, rgba(255, 255, 255, 0.92) 55%, rgba(255, 244, 222, 0.95) 100%);
+      background: linear-gradient(155deg, rgba(255, 252, 245, 0.98) 0%, rgba(255, 255, 255, 0.95) 55%, rgba(252, 244, 228, 0.97) 100%);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 2px solid #FF9E00;
+      border: 1.5px solid #D98200;
       box-shadow:
-        0 24px 48px -14px rgba(255, 158, 0, 0.24),
-        0 10px 26px -10px rgba(58, 15, 52, 0.12),
+        0 18px 36px -14px rgba(184, 110, 0, 0.18),
+        0 8px 22px -10px rgba(58, 15, 52, 0.10),
         inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
-    /* Gradient Italic Serif Accent */
+    /* Serif Accents */
     .serif-accent {
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-weight: 700;
-      background: linear-gradient(135deg, #3A0F34 0%, #FF9E00 52%, #EAAA00 100%);
+      background: linear-gradient(135deg, #3A0F34 0%, #D98200 58%, #B86E00 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       padding-right: 4px;
     }
-
     .serif-gold {
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-weight: 700;
-      background: linear-gradient(135deg, #FF9E00 0%, #E07B00 100%);
+      background: linear-gradient(135deg, #D98200 0%, #B36400 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       padding-right: 4px;
     }
 
-    /* Marigold Primary Button */
+    /* Buttons */
     .btn-marigold {
-      background: linear-gradient(135deg, #FFAE19 0%, #FF9E00 100%);
+      background: linear-gradient(135deg, #F09C12 0%, #D98200 100%);
       color: #1E071B;
-      box-shadow: 0 10px 24px -6px rgba(255, 158, 0, 0.5);
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid rgba(176, 98, 0, 0.40);
+      box-shadow: 0 8px 18px -6px rgba(176, 98, 0, 0.34);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.18s ease;
     }
-    .btn-marigold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -6px rgba(255, 158, 0, 0.65);
-    }
-
-    /* Ripple Button Wave */
-    .ripple-btn {
-      position: relative;
-      overflow: hidden;
-    }
-    .ripple-wave {
-      position: absolute;
-      border-radius: 50%;
-      transform: scale(0);
-      animation: rippleAnim 0.6s linear;
-      background-color: rgba(255, 255, 255, 0.45);
-      pointer-events: none;
-    }
-    @keyframes rippleAnim {
-      to { transform: scale(4); opacity: 0; }
+    .btn-marigold:hover { transform: translateY(-1px); box-shadow: 0 11px 22px -6px rgba(176, 98, 0, 0.42); }
+    .btn-marigold:active {
+      transform: scale(0.97);
+      background: linear-gradient(135deg, #D98200 0%, #C27300 100%);
+      box-shadow: 0 4px 10px -4px rgba(150, 82, 0, 0.34);
     }
 
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    .btn-aubergine {
+      background: #3A0F34;
+      color: #FFFFFF;
+      border: 1px solid #2A0A26;
+      box-shadow: 0 6px 16px -6px rgba(58, 15, 52, 0.32);
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
+    .btn-aubergine:hover { background: #4C1744; transform: translateY(-1px); }
+    .btn-aubergine:active { background: #2B0A26; transform: scale(0.97); }
+
+    /* Inputs */
+    .astraa-input {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(58, 15, 52, 0.18);
+      color: #3A0F34;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .astraa-input::placeholder { color: rgba(82, 43, 76, 0.65); }
+    .astraa-input:focus {
+      border-color: #D98200;
+      box-shadow: 0 0 0 3px rgba(217, 130, 0, 0.18);
     }
 
-    /* Founder Pocket Pop-Out Portrait (Rises out of pocket smoothly on scroll) */
-    .founder-pocket-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    /* Branded Range Slider */
+    .astraa-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(to right, #3A0F34 0%, #D98200 var(--pct, 30%), rgba(58, 15, 52, 0.14) var(--pct, 30%), rgba(58, 15, 52, 0.14) 100%);
+      cursor: pointer;
     }
+    .astraa-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #3A0F34;
+      border: 3px solid #F09C12;
+      box-shadow: 0 4px 12px rgba(58, 15, 52, 0.30);
+      transition: transform 0.14s ease;
+    }
+    .astraa-range::-webkit-slider-thumb:active { transform: scale(1.12); }
+    .astraa-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #3A0F34;
+      border: 3px solid #F09C12;
+      box-shadow: 0 4px 12px rgba(58, 15, 52, 0.30);
+    }
+
+    /* Before/After Split Comparison */
+    .compare-stage { --pos: 50%; position: relative; overflow: hidden; border-radius: 24px; }
+    .compare-after-layer { clip-path: inset(0 0 0 var(--pos)); }
+    .compare-divider { left: var(--pos); transform: translateX(-50%); }
+
+    /* Chat Bubble Pop */
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bubble-in { animation: bubbleIn 0.22s ease forwards; }
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .t-dot-1 { animation: typingDot 1s infinite 0s; }
+    .t-dot-2 { animation: typingDot 1s infinite 0.16s; }
+    .t-dot-3 { animation: typingDot 1s infinite 0.32s; }
+
+    /* Social Icon Pill */
+    .social-pill {
+      transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .social-pill:hover { background-color: #3A0F34; color: #FFFFFF; border-color: #D98200; }
+    .social-pill:active { background-color: #2B0A26; color: #FFFFFF; transform: scale(0.94); }
+
+    /* Safe Scroll Reveal */
+    .reveal { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    html.js-ready .reveal { opacity: 0; transform: translateY(20px); }
+    html.js-ready .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Founder Pocket Pop-Out Portrait */
+    .founder-pocket-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
     .founder-frame {
       position: relative;
       background: linear-gradient(145deg, #230820 0%, #3A0F34 100%);
       border-radius: 24px;
-      border: 2px solid rgba(255, 158, 0, 0.6);
-      box-shadow: 0 22px 44px -12px rgba(30, 7, 27, 0.35);
+      border: 1.5px solid rgba(217, 130, 0, 0.62);
+      box-shadow: 0 22px 44px -12px rgba(30, 7, 27, 0.32);
       overflow: visible;
     }
     .founder-popout {
@@ -200,98 +467,215 @@
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
-    .reveal.active .founder-popout {
-      transform: translateY(-24px) scale(1.06);
-    }
-    .founder-frame:hover .founder-popout {
-      transform: translateY(-30px) scale(1.09);
-    }
+    .reveal.active .founder-popout { transform: translateY(-24px) scale(1.06); }
+    .founder-frame:hover .founder-popout { transform: translateY(-30px) scale(1.09); }
     .founder-pocket-lip {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 244, 248, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 244, 248, 0.98) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(255, 158, 0, 0.45);
-      box-shadow: 0 14px 30px -10px rgba(58, 15, 52, 0.18);
+      border: 1.5px solid rgba(217, 130, 0, 0.45);
+      box-shadow: 0 14px 30px -10px rgba(58, 15, 52, 0.16);
     }
 
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .modal-pop {
-      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .modal-pop { animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html.js-ready .reveal { opacity: 1; transform: none; }
+      .beam-line { display: none; }
+      #launch-intro { display: none !important; }
     }
   </style>
 </head>
-<body class="antialiased relative kinetic-grid selection:bg-marigold selection:text-darkaubergine">
+<body class="antialiased relative kinetic-grid">
 
-  <!-- Ambient Sliding Beams -->
-  <div class="beam-line beam-1"></div>
-  <div class="beam-line beam-2"></div>
-  <div class="beam-line beam-3"></div>
+  <!-- OPENING AUTO RIBBON-CUT & LAUNCH BLAST OVERLAY -->
+  <div id="launch-intro" aria-label="Tech Astraa Launch Intro">
+    <div class="intro-door intro-door-left"></div>
+    <div class="intro-door intro-door-right"></div>
+
+    <div class="intro-shake-wrap absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="ribbon-vert"></div>
+      <div class="ribbon-half ribbon-left"></div>
+      <div class="ribbon-half ribbon-right"></div>
+
+      <div id="ribbon-knot" class="flex items-center justify-center">
+        <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+          <div class="absolute -left-5 w-14 h-12 rounded-full bg-aubergine border-2 border-brightmarigold shadow-lg -rotate-12"></div>
+          <div class="absolute -right-5 w-14 h-12 rounded-full bg-aubergine border-2 border-brightmarigold shadow-lg rotate-12"></div>
+          <div class="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl rotate-45 bg-gradient-to-br from-[#F09C12] to-[#B86E00] border-2 border-white shadow-xl flex items-center justify-center">
+            <span class="-rotate-45 font-display font-bold text-darkaubergine text-sm sm:text-base">TA</span>
+          </div>
+        </div>
+      </div>
+
+      <svg id="intro-scissors" width="84" height="64" viewBox="0 0 84 64" fill="none" aria-hidden="true">
+        <g class="scissor-blade-top">
+          <path d="M36 32L76 18C79 17 80 21 77 23L40 34Z" fill="#D98200" stroke="#3A0F34" stroke-width="2" />
+          <circle cx="18" cy="20" r="9.5" stroke="#3A0F34" stroke-width="4" fill="#F6F8FA" />
+          <path d="M26 24L38 31" stroke="#3A0F34" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+        <g class="scissor-blade-bot">
+          <path d="M36 32L76 46C79 47 80 43 77 41L40 30Z" fill="#F09C12" stroke="#3A0F34" stroke-width="2" />
+          <circle cx="18" cy="44" r="9.5" stroke="#3A0F34" stroke-width="4" fill="#F6F8FA" />
+          <path d="M26 40L38 33" stroke="#3A0F34" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+        <circle cx="38" cy="32" r="3.5" fill="#FFFFFF" stroke="#3A0F34" stroke-width="2" />
+      </svg>
+
+      <div id="boom-ring"></div>
+
+      <div id="boom-banner" class="absolute inset-x-4 text-center max-w-xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-aubergine text-brightmarigold px-4 py-1.5 rounded-full border border-brightmarigold/60 shadow-lg mb-4">
+          <span class="w-2 h-2 rounded-full bg-brightmarigold animate-pulse"></span>
+          <span class="font-mono text-[11px] font-bold tracking-widest uppercase">01 • 01 • 2027</span>
+        </div>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl leading-[1.06] text-aubergine tracking-tight drop-shadow-sm">
+          LAUNCHING<br />
+          <span class="serif-accent text-5xl sm:text-7xl">Tech Astraa</span><br />
+          <span class="text-3xl sm:text-5xl tracking-widest">SOON</span>
+        </h2>
+        <p class="font-mono text-xs sm:text-sm font-semibold text-mutedaubergine mt-4">
+          Opening live countdown &amp; Astraa Drops…
+        </p>
+      </div>
+    </div>
+
+    <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+    <button type="button" onclick="finishIntroNow()" class="absolute top-4 right-4 z-20 glass-pill tap-soft px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold text-aubergine hover:bg-white">
+      Skip ✕
+    </button>
+  </div>
+
+  <!-- Side-Only Ambient Light Beams -->
+  <div class="beam-line beam-1" aria-hidden="true"></div>
+  <div class="beam-line beam-2" aria-hidden="true"></div>
 
   <!-- Floating Capsule Navbar -->
   <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4">
     <nav class="max-w-5xl mx-auto glass-pill rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between gap-2">
-      <!-- Brand Logo Capsule -->
-      <a href="#" class="bg-darkaubergine text-white px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2 shadow-md shrink-0">
-        <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-marigold animate-pulse shadow-[0_0_10px_#FF9E00]"></span>
+      <a href="#" class="bg-aubergine text-white px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2 shadow-sm border border-[#D98200]/50 active:scale-95 transition shrink-0">
+        <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-brightmarigold animate-pulse"></span>
         <span class="font-display font-bold tracking-wider text-xs sm:text-sm">TECH <span class="font-serif italic font-semibold text-sm sm:text-base text-brightmarigold">Astraa</span></span>
       </a>
 
-      <!-- Nav Links -->
-      <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-aubergine/80">
-        <a href="#systems" class="hover:text-aubergine transition">Systems</a>
-        <a href="#pricing" class="hover:text-aubergine transition">Pricing</a>
-        <a href="#founder" class="hover:text-aubergine transition">Founder</a>
+      <div class="hidden md:flex items-center gap-5 text-sm font-semibold text-aubergine/85">
+        <a href="#systems" class="px-2 py-1 rounded-full hover:text-aubergine tap-soft">Systems</a>
+        <a href="#demo" class="px-2 py-1 rounded-full hover:text-aubergine tap-soft">Live Demo</a>
+        <a href="#work" class="px-2 py-1 rounded-full hover:text-aubergine tap-soft">Drops</a>
+        <a href="#pricing" class="px-2 py-1 rounded-full hover:text-aubergine tap-soft">Pricing</a>
+        <a href="#founder" class="px-2 py-1 rounded-full hover:text-aubergine tap-soft">Founder</a>
       </div>
 
-      <!-- CTA Button -->
-      <a href="#pricing" class="ripple-btn btn-marigold text-[11px] sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-1 shrink-0">
+      <a href="#pricing" class="btn-marigold text-[11px] sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-1 shrink-0">
         <span>Start a Project</span>
         <span>→</span>
       </a>
     </nav>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative z-10 pt-28 pb-12 md:pt-40 md:pb-20 px-4">
+  <!-- HERO + LIVE COUNTDOWN + LAUNCH SLOTS -->
+  <section class="relative z-10 pt-28 pb-10 md:pt-36 md:pb-14 px-4">
     <div class="max-w-4xl mx-auto text-center">
-      <!-- Top Tag Pill -->
-      <div class="inline-flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full mb-6 reveal">
-        <span class="w-2 h-2 rounded-full bg-marigold"></span>
-        <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-aubergine/85">
-          AI • AUTOMATION • ANIMATED WEB
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 glass-pill px-4 py-1.5 rounded-full mb-5 border border-marigold/45 reveal">
+        <span class="w-2 h-2 rounded-full bg-marigold animate-pulse"></span>
+        <span id="hero-status-label" class="font-mono text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-aubergine">
+          LAUNCHING 01.01.2027 • FIRST 5 BUSINESSES SPECIAL OFFER
         </span>
       </div>
 
-      <!-- Main Headline -->
-      <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.08] text-aubergine mb-5 reveal">
+      <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.07] text-aubergine mb-4 reveal">
         Automate the Grind.<br />
         <span class="serif-accent">Scale</span> Your Business.
       </h1>
 
-      <!-- Subtext -->
-      <p class="max-w-2xl mx-auto text-sm sm:text-lg text-mutedaubergine font-medium leading-relaxed mb-8 reveal">
-        Smart AI voice bots, automated WhatsApp flows, live dashboards, and high-converting animated websites built to save your time and multiply profits.
+      <p class="max-w-2xl mx-auto text-sm sm:text-lg text-mutedaubergine font-medium leading-relaxed mb-7 reveal">
+        Share the problem slowing down your business—I architect AI logic, automated WhatsApp &amp; voice bots, live dashboards, and animated web systems built to save time and multiply growth.
       </p>
 
-      <!-- Dual Hero CTAs -->
+      <div class="max-w-xl mx-auto glass-panel rounded-3xl p-4 sm:p-5 mb-7 border border-marigold/40 reveal">
+        <div class="flex items-center justify-between gap-2 mb-3 px-1">
+          <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-mutedaubergine" id="countdown-heading">
+            Countdown to 01 Jan 2027
+          </span>
+          <button type="button" onclick="replayLaunchIntro()" class="tap-soft font-mono text-[10px] sm:text-[11px] font-bold text-deepgold bg-marigold/[0.12] border border-marigold/35 px-2.5 py-1 rounded-full hover:bg-marigold/20">
+            ↻ Replay Intro
+          </button>
+        </div>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 mb-4">
+          <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+            <div id="cd-days" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+            <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-brightmarigold mt-1">Days</div>
+          </div>
+          <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+            <div id="cd-hours" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+            <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-brightmarigold mt-1">Hours</div>
+          </div>
+          <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+            <div id="cd-mins" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+            <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-brightmarigold mt-1">Mins</div>
+          </div>
+          <div class="bg-aubergine text-white rounded-2xl py-2.5 sm:py-3 border border-marigold/40">
+            <div id="cd-secs" class="font-display font-bold text-2xl sm:text-3xl leading-none">00</div>
+            <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-brightmarigold mt-1">Secs</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 bg-white/85 rounded-2xl px-3.5 py-2.5 border border-aubergine/10">
+          <span class="font-mono text-[11px] font-bold text-aubergine">
+            Launch Offer Slots: <span id="slots-text" class="text-deepgold">5 / 5 Open</span>
+          </span>
+          <div id="slots-dots" class="flex items-center gap-1.5" aria-label="Launch offer slots"></div>
+        </div>
+      </div>
+
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 reveal">
-        <a href="#pricing" class="ripple-btn btn-marigold w-full sm:w-auto font-bold text-sm sm:text-base px-7 py-3.5 rounded-full flex items-center justify-center gap-2">
-          <span>Explore Plans & Pricing</span>
+        <a href="#pricing" class="btn-marigold w-full sm:w-auto font-bold text-sm sm:text-base px-7 py-3.5 rounded-full flex items-center justify-center gap-2">
+          <span>Explore Plans &amp; Pricing</span>
           <span>→</span>
         </a>
-        <a href="https://wa.me/919720328225?text=Hi%20Sarthak!%20I%20want%20to%20discuss%20a%20custom%20automation%20or%20website%20project%20for%20my%20business." target="_blank" class="ripple-btn glass-pill w-full sm:w-auto font-bold text-sm sm:text-base text-aubergine px-7 py-3.5 rounded-full hover:bg-white transition flex items-center justify-center gap-2">
-          <span>Book Free Consultation</span>
+        <a href="#custom-problem" class="glass-pill tap-soft w-full sm:w-auto font-bold text-sm sm:text-base text-aubergine px-7 py-3.5 rounded-full hover:bg-white hover:border-aubergine/25 flex items-center justify-center gap-2">
+          <span>Send Your Problem</span>
           <span>→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- CORE SYSTEMS OVERVIEW -->
-  <section id="systems" class="relative z-10 py-10 sm:py-16 px-4 scroll-mt-20">
+  <!-- MOVING AUBERGINE MARQUEE RIBBON -->
+  <div class="relative z-10 marquee-shell py-3 sm:py-3.5 my-2">
+    <div class="marquee-track font-mono text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white">
+      <div class="flex items-center gap-7 pr-7">
+        <span class="text-brightmarigold">01.01.2027 DROP</span><span>•</span>
+        <span>CUSTOM AI LOGIC</span><span>•</span>
+        <span class="text-brightmarigold">PARCHI-KILLER PDF</span><span>•</span>
+        <span>SHOWROOM AUTOPILOT</span><span>•</span>
+        <span class="text-brightmarigold">CAPTION STUDIO</span><span>•</span>
+        <span>WHATSAPP AUTO-BOTS</span><span>•</span>
+        <span class="text-brightmarigold">n8n WORKFLOWS</span><span>•</span>
+        <span>AI VOICE CALLING</span><span>•</span>
+      </div>
+      <div class="flex items-center gap-7 pr-7" aria-hidden="true">
+        <span class="text-brightmarigold">01.01.2027 DROP</span><span>•</span>
+        <span>CUSTOM AI LOGIC</span><span>•</span>
+        <span class="text-brightmarigold">PARCHI-KILLER PDF</span><span>•</span>
+        <span>SHOWROOM AUTOPILOT</span><span>•</span>
+        <span class="text-brightmarigold">CAPTION STUDIO</span><span>•</span>
+        <span>WHATSAPP AUTO-BOTS</span><span>•</span>
+        <span class="text-brightmarigold">n8n WORKFLOWS</span><span>•</span>
+        <span>AI VOICE CALLING</span><span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE SYSTEMS (6 CARDS — 3×2 GRID) -->
+  <section id="systems" class="relative z-10 py-12 sm:py-16 px-4 scroll-mt-20">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-9 sm:mb-12 reveal">
         <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-mutedaubergine mb-2">CORE SYSTEMS</p>
@@ -299,88 +683,437 @@
           Simple Systems. <span class="serif-gold">Massive</span> Output.
         </h2>
         <p class="text-sm sm:text-base text-mutedaubergine max-w-xl mx-auto">
-          Practical tools built to automate your daily work and bring in more customers.
+          Practical AI and automation tools built to replace manual work and bring in more customers.
         </p>
       </div>
 
-      <!-- 4 Core System Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-        <div class="glass-panel rounded-3xl p-5 sm:p-7 reveal hover:-translate-y-1 transition duration-300">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-marigold/15 border border-marigold/30 flex items-center justify-center text-aubergine text-lg">🎙️</div>
-            <span class="font-mono text-[10px] sm:text-[11px] font-semibold px-3 py-1 rounded-full bg-marigold/15 text-aubergine border border-marigold/30">01 / VOICE AI</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 reveal hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-marigold/[0.12] border border-marigold/35 flex items-center justify-center text-aubergine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              </div>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-marigold/[0.12] text-aubergine border border-marigold/35">01 / VOICE AI</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-aubergine mb-2">AI Voice <span class="serif-gold">Calling</span> Bots</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">24/7 automated phone calls that handle queries, book appointments, and follow up on leads in natural Hindi, Hinglish &amp; English.</p>
           </div>
-          <h3 class="font-display font-bold text-xl sm:text-2xl text-aubergine mb-2">
-            AI Voice <span class="serif-gold">Calling</span> Bots
-          </h3>
-          <p class="text-[13px] sm:text-sm text-mutedaubergine leading-relaxed mb-4 sm:mb-5">
-            24/7 automated phone calls that talk to your customers, book appointments, and follow up on leads in a natural Indian Hindi-Hinglish & English voice.
-          </p>
-          <div class="flex flex-wrap gap-1.5 sm:gap-2">
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● 24/7 Auto-Calls</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Hindi + English</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Instant Lead Capture</span>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Auto-Calls</span>
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Hindi + Eng</span>
           </div>
         </div>
 
-        <div class="glass-panel rounded-3xl p-5 sm:p-7 reveal hover:-translate-y-1 transition duration-300">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-marigold/15 border border-marigold/30 flex items-center justify-center text-aubergine text-lg">💬</div>
-            <span class="font-mono text-[10px] sm:text-[11px] font-semibold px-3 py-1 rounded-full bg-marigold/15 text-aubergine border border-marigold/30">02 / WHATSAPP & n8n</span>
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 reveal hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-marigold/[0.12] border border-marigold/35 flex items-center justify-center text-aubergine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-marigold/[0.12] text-aubergine border border-marigold/35">02 / WHATSAPP &amp; n8n</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-aubergine mb-2">WhatsApp &amp; <span class="serif-gold">n8n</span> Flows</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">Automated billing PDFs, payment reminders, and instant smart AI replies across WhatsApp, websites, and connected business apps.</p>
           </div>
-          <h3 class="font-display font-bold text-xl sm:text-2xl text-aubergine mb-2">
-            WhatsApp & <span class="serif-gold">n8n</span> Automation
-          </h3>
-          <p class="text-[13px] sm:text-sm text-mutedaubergine leading-relaxed mb-4 sm:mb-5">
-            Automatic billing receipts, payment reminders, and instant smart AI replies directly on your customer's WhatsApp and website.
-          </p>
-          <div class="flex flex-wrap gap-1.5 sm:gap-2">
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Auto-Billing PDF</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Zero-Touch Replies</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Payment Reminders</span>
-          </div>
-        </div>
-
-        <div class="glass-panel rounded-3xl p-5 sm:p-7 reveal hover:-translate-y-1 transition duration-300">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-marigold/15 border border-marigold/30 flex items-center justify-center text-aubergine text-lg">📊</div>
-            <span class="font-mono text-[10px] sm:text-[11px] font-semibold px-3 py-1 rounded-full bg-marigold/15 text-aubergine border border-marigold/30">03 / WEB & DATA</span>
-          </div>
-          <h3 class="font-display font-bold text-xl sm:text-2xl text-aubergine mb-2">
-            Dashboards & <span class="serif-gold">Animated</span> Web
-          </h3>
-          <p class="text-[13px] sm:text-sm text-mutedaubergine leading-relaxed mb-4 sm:mb-5">
-            One-click Excel & Google Sheets dashboards (including Smart Dairy suites) plus custom animated websites that win high-paying clients.
-          </p>
-          <div class="flex flex-wrap gap-1.5 sm:gap-2">
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Live Excel Sync</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● 60FPS Motion UI</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Dairy Automation</span>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Auto-Billing</span>
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Smart Replies</span>
           </div>
         </div>
 
-        <div class="glass-panel rounded-3xl p-5 sm:p-7 reveal hover:-translate-y-1 transition duration-300">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-marigold/15 border border-marigold/30 flex items-center justify-center text-aubergine text-lg">📍</div>
-            <span class="font-mono text-[10px] sm:text-[11px] font-semibold px-3 py-1 rounded-full bg-marigold/15 text-aubergine border border-marigold/30">04 / DOMINANCE</span>
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 reveal hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-marigold/[0.12] border border-marigold/35 flex items-center justify-center text-aubergine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </div>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-marigold/[0.12] text-aubergine border border-marigold/35">03 / WEB &amp; DATA</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-aubergine mb-2">CRMs &amp; <span class="serif-gold">Animated</span> Web</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">Custom Sheet/Excel dashboards (including Smart Dairy suites) and fast animated websites synced directly with your live leads.</p>
           </div>
-          <h3 class="font-display font-bold text-xl sm:text-2xl text-aubergine mb-2">
-            Local <span class="serif-gold">Growth</span> Engine (GBP)
-          </h3>
-          <p class="text-[13px] sm:text-sm text-mutedaubergine leading-relaxed mb-4 sm:mb-5">
-            Complete Google Business Profile optimization, QR review standees, and automated local SEO systems to rank #1 in local searches.
-          </p>
-          <div class="flex flex-wrap gap-1.5 sm:gap-2">
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● #1 Local Search</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● Google Maps Top 3</span>
-            <span class="font-mono text-[10px] sm:text-[11px] bg-white/85 px-2.5 sm:px-3 py-1 rounded-full border border-aubergine/10">● QR Standee & Ads</span>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Live Sheet Sync</span>
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Dairy Suites</span>
+          </div>
+        </div>
+
+        <div class="plan-vip rounded-3xl p-5 sm:p-6 reveal hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-marigold/[0.18] border border-marigold/45 flex items-center justify-center text-aubergine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-gradient-to-r from-[#F09C12] to-[#D98200] text-darkaubergine">04 / LOGIC BUILDER</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-aubergine mb-2">Bring Any <span class="serif-gold">Problem</span></h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">If a task eats 2–3 hours of staff time daily, I design custom AI + code + no-code logic to automate it cleanly around your workflow.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10px] bg-white/95 px-2.5 py-1 rounded-full border border-marigold/40">● Custom Tools</span>
+            <span class="font-mono text-[10px] bg-white/95 px-2.5 py-1 rounded-full border border-marigold/40">● AI Workflows</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 reveal hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-marigold/[0.12] border border-marigold/35 flex items-center justify-center text-aubergine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+              </div>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-marigold/[0.12] text-aubergine border border-marigold/35">05 / AI CONTENT</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-aubergine mb-2">AI Reel &amp; <span class="serif-gold">Content</span> Systems</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">Animated Hindi, Hinglish &amp; English caption setups, reusable branded templates, and streamlined short-video workflows for creators and brands.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Auto Captions</span>
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Brand Templates</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 reveal hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-marigold/[0.12] border border-marigold/35 flex items-center justify-center text-aubergine">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-marigold/[0.12] text-aubergine border border-marigold/35">06 / LOCAL GROWTH</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-aubergine mb-2">Local <span class="serif-gold">Growth</span> &amp; Maps</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">Google Business Profile setup, local SEO hygiene, QR review standees, WhatsApp catalogs, and area-targeted lead campaigns.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● Maps Visibility</span>
+            <span class="font-mono text-[10px] bg-white/90 px-2.5 py-1 rounded-full border border-aubergine/12">● QR &amp; Local Ads</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE MOBILE-FRIENDLY PRICING SECTION -->
+  <!-- ===== PART 2 YAHAN SE PASTE KARNA (LIVE DEMO, SLIDER, CALCULATOR, DROPS, PRICING, FOUNDER, FOOTER, MODAL & SCRIPT) ===== -->
+  <!-- INTERACTIVE MINI BOT SIMULATOR (PHONE MOCKUP) -->
+  <section id="demo" class="relative z-10 py-10 sm:py-16 px-4 scroll-mt-20">
+    <div class="max-w-5xl mx-auto glass-panel rounded-[30px] p-5 sm:p-10 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <p class="font-mono text-[11px] font-semibold tracking-widest uppercase text-mutedaubergine mb-2">INTERACTIVE DEMO</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-aubergine mb-3">
+            Try a Live <span class="serif-gold">Bot Flow</span> Right Here.
+          </h2>
+          <p class="text-sm sm:text-base text-mutedaubergine leading-relaxed mb-6">
+            Tap any trigger below to preview how automated replies, PDF receipts, and lead alerts run inside a customer’s phone without manual typing.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5">
+            <button type="button" onclick="triggerBotDemo('price')" class="demo-btn tab-active px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold" data-demo="price">Price?</button>
+            <button type="button" onclick="triggerBotDemo('dairy')" class="demo-btn tab-inactive px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold" data-demo="dairy">Dairy Slip</button>
+            <button type="button" onclick="triggerBotDemo('showroom')" class="demo-btn tab-inactive px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold" data-demo="showroom">Showroom Lead</button>
+          </div>
+
+          <p class="font-mono text-[11px] text-mutedaubergine">Simulated preview of real WhatsApp &amp; Apps Script workflows.</p>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="w-full max-w-[330px] rounded-[34px] bg-white border-[6px] border-aubergine shadow-[0_24px_50px_-16px_rgba(58,15,52,0.28)] overflow-hidden">
+            <div class="bg-aubergine text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#F09C12] to-[#D98200] text-darkaubergine font-display font-bold text-xs flex items-center justify-center">TA</div>
+                <div class="text-left leading-tight">
+                  <div class="font-display font-bold text-sm">Tech Astraa Bot</div>
+                  <div class="font-mono text-[10px] text-brightmarigold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brightmarigold"></span>
+                    Online • Auto-flow
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-white/75">DEMO</span>
+            </div>
+
+            <div id="bot-chat-body" class="bg-[#F2F5F7] h-[270px] overflow-y-auto p-3.5 space-y-3"></div>
+
+            <div class="bg-white border-t border-aubergine/10 px-3 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-mutedaubergine font-medium truncate">Tap a button to send trigger…</span>
+              <span class="w-7 h-7 rounded-full bg-aubergine text-brightmarigold flex items-center justify-center text-xs font-bold shrink-0">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE VS AFTER INTERACTIVE DRAG SLIDER -->
+  <section id="compare" class="relative z-10 py-10 sm:py-16 px-4 scroll-mt-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8 reveal">
+        <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-mutedaubergine mb-2">BEFORE VS AFTER</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-aubergine mb-2">
+          Drag to See the <span class="serif-gold">Shift.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-mutedaubergine max-w-xl mx-auto">
+          Slide across to compare manual daily headaches with a clean Tech Astraa system.
+        </p>
+      </div>
+
+      <div class="glass-panel rounded-[30px] p-3 sm:p-4 reveal">
+        <div id="compare-stage" class="compare-stage min-h-[300px] sm:min-h-[270px] border border-aubergine/12 bg-[#EAEFF3]">
+          <!-- BASE LAYER: MANUAL (LEFT) -->
+          <div class="w-full h-full min-h-[300px] sm:min-h-[270px] bg-gradient-to-br from-[#ECE8EC] to-[#E2DCE2] p-5 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-aubergine/12 text-aubergine">BEFORE • Manual Work</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Paper Registers &amp; Excel</div>
+                <p class="text-xs text-mutedaubergine mt-1">Re-typing daily entries &amp; calculating slips by hand.</p>
+              </div>
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Late WhatsApp Replies</div>
+                <p class="text-xs text-mutedaubergine mt-1">Night message seen at 10 AM — lead already moved on.</p>
+              </div>
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Individual PDF Typing</div>
+                <p class="text-xs text-mutedaubergine mt-1">Hours lost preparing farmer or customer bills one by one.</p>
+              </div>
+              <div class="bg-white/70 rounded-2xl p-3.5 border border-aubergine/10">
+                <div class="font-display font-bold text-sm text-aubergine">Scattered Showroom Leads</div>
+                <p class="text-xs text-mutedaubergine mt-1">Enquiries lost across calls, chats, and loose notebooks.</p>
+              </div>
+            </div>
+            <div class="font-mono text-[11px] text-mutedaubergine">Slow follow-ups • High staff effort</div>
+          </div>
+
+          <!-- CLIPPED LAYER: AUTOMATED (RIGHT) -->
+          <div class="compare-after-layer absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FFFFFF] to-[#FCF2DE] p-5 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-end gap-2">
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-aubergine text-brightmarigold border border-marigold/50">AFTER • Tech Astraa</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">Live Sheet CRM Sync ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Protected formulas, clean tabs &amp; live lead tracking.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">24×7 Instant Auto-Reply ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Menu, rates &amp; booking sent in seconds on WhatsApp.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">One-Click Batch PDFs ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Individual slips auto-generated into Google Drive.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-marigold/45 shadow-sm">
+                <div class="font-display font-bold text-sm text-aubergine">Structured Enquiry Flow ✓</div>
+                <p class="text-xs text-mutedaubergine mt-1">Every EMI, test ride &amp; service lead logged automatically.</p>
+              </div>
+            </div>
+            <div class="font-mono text-[11px] text-right font-semibold text-deepgold">Consistent systems • Less manual work</div>
+          </div>
+
+          <div class="compare-divider absolute top-0 bottom-0 w-[3px] bg-aubergine pointer-events-none z-10">
+            <div class="w-10 h-10 rounded-full bg-aubergine border-2 border-brightmarigold shadow-lg text-white font-mono text-xs font-bold flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">⇆</div>
+          </div>
+
+          <input id="compare-range" type="range" min="8" max="92" value="50" aria-label="Drag to compare manual work versus Tech Astraa automation" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
+        </div>
+        <div class="flex items-center justify-between px-3 pt-3 text-[11px] font-mono text-mutedaubergine">
+          <span>← Drag left for Automated</span>
+          <span>Drag right for Manual →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIME-SAVED QUICK CALCULATOR -->
+  <section id="calculator" class="relative z-10 py-10 sm:py-16 px-4 scroll-mt-20">
+    <div class="max-w-4xl mx-auto plan-vip rounded-[30px] p-6 sm:p-9 reveal">
+      <div class="text-center mb-7">
+        <p class="font-mono text-[11px] font-semibold tracking-widest uppercase text-deepgold mb-2">QUICK ESTIMATOR</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-aubergine mb-2">
+          How Many Hours Could You <span class="serif-gold">Save?</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-mutedaubergine max-w-lg mx-auto">
+          Pick your daily task type and volume to see an approximate monthly time-saving estimate.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-7">
+        <button type="button" onclick="setCalcType('messages')" data-calc="messages" class="calc-pill tab-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold">Messages &amp; Leads</button>
+        <button type="button" onclick="setCalcType('slips')" data-calc="slips" class="calc-pill tab-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-bold">Bills &amp; Dairy Slips</button>
+        <button type="button" onclick="setCalcType('bookings')" data-calc="bookings" class="calc-pill tab-inactive px-4 py-2 rounded-full text-xs sm:text-sm font-bold">Bookings &amp; Registers</button>
+      </div>
+
+      <div class="bg-white/90 rounded-2xl p-5 border border-aubergine/10 mb-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <label for="calc-volume" class="font-display font-bold text-sm sm:text-base text-aubergine">Manual items handled per day</label>
+          <span id="calc-volume-badge" class="font-mono text-sm font-bold bg-aubergine text-brightmarigold px-3 py-1 rounded-full">40 / day</span>
+        </div>
+        <input id="calc-volume" type="range" min="10" max="200" step="5" value="40" class="astraa-range" />
+        <div class="flex justify-between font-mono text-[10px] text-mutedaubergine mt-2">
+          <span>10 / day</span><span>100 / day</span><span>200 / day</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5 bg-aubergine text-white rounded-2xl p-5 text-center border border-marigold/50">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-brightmarigold mb-1">Approx. Monthly Savings</div>
+          <div id="calc-hours" class="font-display font-bold text-4xl sm:text-5xl leading-none">~21 hrs</div>
+          <div class="font-mono text-[10px] text-white/75 mt-2">Estimate based on ~70% typical automation</div>
+        </div>
+        <div class="md:col-span-7 bg-white/95 rounded-2xl p-5 border border-marigold/40 flex flex-col justify-between gap-4">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase text-deepgold mb-1">Recommended Starting System</div>
+            <div id="calc-rec-title" class="font-display font-bold text-lg sm:text-xl text-aubergine">WhatsApp &amp; AI Bots</div>
+            <p id="calc-rec-desc" class="text-xs sm:text-sm text-mutedaubergine mt-1 leading-relaxed">
+              Keyword replies, pricing menus, and automatic lead capture straight into your Sheet.
+            </p>
+          </div>
+          <button type="button" onclick="sendCalcToWhatsApp()" class="btn-marigold w-full sm:w-auto self-start px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm">
+            Build This on WhatsApp →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK (3-STEP LOGIC BUILDER PROCESS) -->
+  <section id="process" class="relative z-10 py-10 sm:py-14 px-4 scroll-mt-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8 reveal">
+        <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-mutedaubergine mb-2">HOW I WORK</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-aubergine">
+          Problem In. <span class="serif-gold">Working System</span> Out.
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <div class="glass-panel rounded-3xl p-6 reveal">
+          <span class="font-mono text-[10px] font-bold text-brightmarigold bg-aubergine px-3 py-1 rounded-full">STEP 01</span>
+          <h3 class="font-display font-bold text-xl text-aubergine mt-4 mb-2">Share Your Problem</h3>
+          <p class="text-[13.5px] text-mutedaubergine leading-relaxed">Send a text or voice note explaining what slows you down—missed leads, manual billing, paper registers, or repetitive staff work.</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-6 reveal">
+          <span class="font-mono text-[10px] font-bold text-brightmarigold bg-aubergine px-3 py-1 rounded-full">STEP 02</span>
+          <h3 class="font-display font-bold text-xl text-aubergine mt-4 mb-2">AI &amp; Logic Blueprint</h3>
+          <p class="text-[13.5px] text-mutedaubergine leading-relaxed">I map out a clean AI + automation + code workflow with clear pricing and delivery timeline before development begins.</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-6 reveal">
+          <span class="font-mono text-[10px] font-bold text-brightmarigold bg-aubergine px-3 py-1 rounded-full">STEP 03</span>
+          <h3 class="font-display font-bold text-xl text-aubergine mt-4 mb-2">Live 24×7 System</h3>
+          <p class="text-[13.5px] text-mutedaubergine leading-relaxed">Tested end-to-end, connected to your phone or sheet, and handed over ready to run smoothly with minimal daily effort.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASTRAA DROPS / LIVE BUILDS WITH BUILT-IN UI PREVIEWS -->
+  <section id="work" class="relative z-10 py-10 sm:py-16 px-4 scroll-mt-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-9 reveal">
+        <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-mutedaubergine mb-2">ASTRAA DROPS</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-aubergine mb-2">
+          Real Systems. <span class="serif-gold">Already Built.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-mutedaubergine max-w-xl mx-auto">
+          Illustrative previews of actual automation and web workflows built by Tech Astraa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="glass-panel rounded-3xl p-5 reveal flex flex-col justify-between">
+          <div>
+            <div class="rounded-2xl bg-[#EEF2F6] border border-aubergine/12 overflow-hidden mb-4">
+              <div class="bg-aubergine px-3 py-2 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-brightmarigold"></span>
+                <span class="w-2 h-2 rounded-full bg-white/40"></span>
+                <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                <span class="ml-2 font-mono text-[9px] text-white/80 truncate">showroom-autopilot</span>
+              </div>
+              <div class="p-3 space-y-2">
+                <div class="bg-white rounded-xl p-2.5 border border-aubergine/10 flex items-center justify-between">
+                  <div>
+                    <div class="font-display font-bold text-[11px] text-aubergine">Gupta Motors Bajaj</div>
+                    <div class="font-mono text-[9px] text-mutedaubergine">6-Option Enquiry Modal</div>
+                  </div>
+                  <span class="font-mono text-[9px] font-bold bg-marigold/[0.18] text-aubergine px-2 py-0.5 rounded-full">LIVE</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-[9px] font-mono text-center">
+                  <div class="bg-white rounded-lg py-1 border border-aubergine/10">EMI</div>
+                  <div class="bg-white rounded-lg py-1 border border-aubergine/10">Exchange</div>
+                  <div class="bg-white rounded-lg py-1 border border-aubergine/10">Service</div>
+                </div>
+                <div class="bg-aubergine/95 text-brightmarigold rounded-lg px-2.5 py-1.5 font-mono text-[9px] flex justify-between">
+                  <span>Google Sheet: Leads</span><span>Synced ✓</span>
+                </div>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] font-bold px-3 py-1 rounded-full bg-aubergine text-brightmarigold">ASTRAA #01</span>
+            <h3 class="font-display font-bold text-xl text-aubergine mt-3 mb-2">Showroom Autopilot</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">Mobile-first landing page for Gupta Motors Bajaj with a 6-option enquiry modal synced live to Google Sheets via Apps Script.</p>
+          </div>
+          <span class="font-mono text-[11px] font-semibold text-aubergine/80">HTML • Apps Script • Live Sheet</span>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 reveal flex flex-col justify-between">
+          <div>
+            <div class="rounded-2xl bg-[#EEF2F6] border border-aubergine/12 overflow-hidden mb-4">
+              <div class="bg-aubergine px-3 py-2 flex items-center justify-between">
+                <span class="font-mono text-[9px] text-white/85">Google Drive / Batch PDFs</span>
+                <span class="font-mono text-[9px] text-brightmarigold">1-Click</span>
+              </div>
+              <div class="p-3 space-y-2">
+                <div class="bg-white rounded-xl px-3 py-2 border border-aubergine/10 flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-semibold text-aubergine">Kisan_Slip_01.pdf</span>
+                  <span class="font-mono text-[9px] text-deepgold font-bold">Saved ✓</span>
+                </div>
+                <div class="bg-white rounded-xl px-3 py-2 border border-aubergine/10 flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-semibold text-aubergine">Kisan_Slip_02.pdf</span>
+                  <span class="font-mono text-[9px] text-deepgold font-bold">Saved ✓</span>
+                </div>
+                <div class="bg-white rounded-xl px-3 py-2 border border-aubergine/10 flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-semibold text-aubergine">Kisan_Slip_03.pdf</span>
+                  <span class="font-mono text-[9px] text-deepgold font-bold">Saved ✓</span>
+                </div>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] font-bold px-3 py-1 rounded-full bg-aubergine text-brightmarigold">ASTRAA #02</span>
+            <h3 class="font-display font-bold text-xl text-aubergine mt-3 mb-2">Parchi-Killer Engine</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">Custom Google Apps Script workflow that converts dairy spreadsheet records into individual farmer milk-slip PDFs straight in Drive.</p>
+          </div>
+          <span class="font-mono text-[11px] font-semibold text-aubergine/80">Google Sheets • PDF Automation</span>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 reveal flex flex-col justify-between">
+          <div>
+            <div class="rounded-2xl bg-[#EEF2F6] border border-aubergine/12 overflow-hidden mb-4">
+              <div class="bg-aubergine px-3 py-2 flex items-center justify-between">
+                <span class="font-mono text-[9px] text-white/85">Caption Studio • 9:16</span>
+                <span class="font-mono text-[9px] text-brightmarigold">AI STT</span>
+              </div>
+              <div class="p-3">
+                <div class="rounded-xl bg-gradient-to-br from-[#3A0F34] to-[#5E2356] h-[94px] p-3 flex flex-col justify-end items-center text-center">
+                  <div class="bg-white text-aubergine font-display font-bold text-[10px] px-2.5 py-1 rounded-lg shadow">
+                    “Problem batao, <span class="text-deepgold">AI system</span> ready!”
+                  </div>
+                  <div class="flex gap-1.5 mt-2">
+                    <span class="font-mono text-[8px] px-2 py-0.5 rounded-full bg-brightmarigold text-darkaubergine font-bold">HI</span>
+                    <span class="font-mono text-[8px] px-2 py-0.5 rounded-full bg-white/20 text-white">HINGLISH</span>
+                    <span class="font-mono text-[8px] px-2 py-0.5 rounded-full bg-white/20 text-white">EN</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] font-bold px-3 py-1 rounded-full bg-aubergine text-brightmarigold">ASTRAA #03</span>
+            <h3 class="font-display font-bold text-xl text-aubergine mt-3 mb-2">AI Caption Studio</h3>
+            <p class="text-[13px] text-mutedaubergine leading-relaxed mb-4">Mobile-friendly creator tool generating animated English, Hindi &amp; Hinglish reel captions with template styles, UPI flow, and Supabase.</p>
+          </div>
+          <span class="font-mono text-[11px] font-semibold text-aubergine/80">Sarvam STT • Node.js • Supabase</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PRICING SECTION -->
   <section id="pricing" class="relative z-10 py-12 sm:py-20 px-3.5 sm:px-4 scroll-mt-20">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-7 sm:mb-10 reveal">
@@ -396,53 +1129,44 @@
         </p>
       </div>
 
-      <!-- Mobile-Friendly Wrapped Category Tabs -->
-      <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 mb-6 reveal">
-        <!-- Injected by JS -->
-      </div>
+      <div id="category-tabs" class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mb-6 reveal"></div>
+      <div id="category-banner" class="glass-panel rounded-2xl px-4 sm:px-6 py-3 sm:py-3.5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left reveal"></div>
+      <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      <div id="category-footer-note" class="mt-6 sm:mt-7 glass-pill rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 text-center font-mono text-[11px] sm:text-xs text-aubergine/90 leading-relaxed"></div>
 
-      <!-- Category Highlight Banner -->
-      <div id="category-banner" class="glass-panel rounded-2xl px-4 sm:px-6 py-3 sm:py-3.5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left reveal">
-        <!-- Injected by JS -->
-      </div>
-
-      <!-- Plans Grid -->
-      <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <!-- Injected by JS -->
-      </div>
-
-      <!-- Category Footer Note -->
-      <div id="category-footer-note" class="mt-6 sm:mt-7 glass-pill rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 text-center font-mono text-[11px] sm:text-xs text-aubergine/90 leading-relaxed">
-        <!-- Injected by JS -->
+      <!-- Custom Problem Direct WhatsApp Launcher -->
+      <div id="custom-problem" class="mt-8 plan-vip rounded-3xl p-6 sm:p-8 text-center scroll-mt-24 reveal">
+        <span class="font-mono text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-aubergine bg-marigold/[0.16] border border-marigold/35 px-3 py-1 rounded-full">01 JAN 2027 LAUNCH • CUSTOM LOGIC</span>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-aubergine mt-3 mb-2">Don’t see your problem in a plan?</h3>
+        <p class="text-[13.5px] sm:text-sm text-mutedaubergine max-w-xl mx-auto mb-5">
+          Describe whatever manual work eats your time. I’ll architect an AI &amp; automation solution specifically for your workflow.
+        </p>
+        <form onsubmit="sendCustomProblem(event)" class="max-w-xl mx-auto flex flex-col sm:flex-row gap-2.5">
+          <input id="custom-problem-input" type="text" required placeholder="e.g., Daily clinic appointment &amp; reminder automation..." class="astraa-input flex-1 rounded-full px-5 py-3 text-sm" />
+          <button type="submit" class="btn-marigold font-bold text-sm px-6 py-3 rounded-full shrink-0">Send on WhatsApp →</button>
+        </form>
       </div>
     </div>
   </section>
 
-  <!-- FOUNDER SECTION (SARTHAK SCROLL POP-OUT POCKET PORTRAIT) -->
+  <!-- FOUNDER SECTION -->
   <section id="founder" class="relative z-10 py-14 sm:py-18 px-4 scroll-mt-20">
     <div class="max-w-5xl mx-auto glass-panel rounded-[28px] sm:rounded-[32px] p-6 sm:p-12 reveal">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
-        <!-- Pop-out Pocket Photo Frame -->
         <div class="md:col-span-5 flex flex-col items-center pt-8 sm:pt-6">
           <div class="founder-pocket-wrap w-full max-w-[280px] sm:max-w-[300px]">
             <div class="founder-frame w-full pt-3 px-3 pb-0">
               <img src="sarthak.png" alt="Sarthak — Founder of Tech Astraa" class="founder-popout w-full h-72 sm:h-80 object-cover object-top rounded-2xl shadow-xl" />
             </div>
-            <!-- Pocket Base Lip -->
             <div class="founder-pocket-lip -mt-7 z-20 w-[106%] h-14 rounded-2xl flex items-center justify-center">
               <div class="w-12 h-1 bg-marigold rounded-full"></div>
             </div>
           </div>
         </div>
 
-        <!-- Founder Copy -->
         <div class="md:col-span-7 text-center md:text-left">
-          <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-mutedaubergine mb-2">
-            MEET THE MIND BEHIND TECH ASTRAA
-          </p>
-          <h2 class="font-display font-bold text-4xl sm:text-5xl text-aubergine mb-3">
-            Sarthak
-          </h2>
+          <p class="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-mutedaubergine mb-2">MEET THE MIND BEHIND TECH ASTRAA</p>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl text-aubergine mb-3">Sarthak</h2>
           <p class="font-display font-bold text-xl sm:text-2xl text-aubergine mb-4 leading-snug">
             “Turning manual work into <span class="serif-gold">automated</span> growth.”
           </p>
@@ -450,53 +1174,56 @@
             I started from Uttar Pradesh with a simple belief: Big dreams build great software. You don’t need a massive corporate team to run on modern tech—just the right systems working behind you 24×7. At Tech Astraa, I personally architect every workflow so local and growing businesses can operate like top-tier brands.
           </p>
 
-          <a href="https://wa.me/919720328225?text=Hi%20Sarthak!%20I%20visited%20Tech%20Astraa%20and%20want%20to%20discuss%20automating%20my%20business." target="_blank" class="ripple-btn btn-marigold inline-flex items-center gap-2 font-bold text-sm sm:text-base px-7 py-3.5 rounded-full">
-            <span>Connect With Sarthak</span>
-            <span>→</span>
+          <a href="https://wa.me/919720328225?text=Hi%20Sarthak!%20I%20visited%20Tech%20Astraa%20and%20want%20to%20discuss%20automating%20my%20business." target="_blank" rel="noopener noreferrer" class="btn-marigold inline-flex items-center gap-2 font-bold text-sm sm:text-base px-7 py-3.5 rounded-full">
+            <span>Connect With Sarthak</span><span>→</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER & SOCIAL LINKS -->
-  <footer class="relative z-10 pt-6 pb-14 px-4 text-center">
+  <!-- FOOTER: UNIFORM 4 OUTLINE ICONS (Snapchat Removed, No Beam Line) -->
+  <footer class="relative z-20 pt-8 pb-14 px-4 text-center border-t border-aubergine/10 bg-[#DDE3E8]/60 backdrop-blur-sm">
     <div class="max-w-3xl mx-auto">
-      <div class="flex items-center justify-center gap-3.5 mb-5">
-        <!-- Instagram -->
-        <a href="https://instagram.com/techastraa" target="_blank" aria-label="Instagram" class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-aubergine hover:bg-marigold hover:text-darkaubergine transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      <div class="flex items-center justify-center gap-4 mb-5">
+        <a href="https://instagram.com/techastraa" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect width="18" height="18" x="3" y="3" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
         </a>
-        <!-- Snapchat -->
-        <a href="https://www.snapchat.com/add/tech.astra" target="_blank" aria-label="Snapchat" class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-aubergine hover:bg-marigold hover:text-darkaubergine transition">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-2.9 0-5.1 2.1-5.1 5.1 0 .8.1 1.6.3 2.3-.3.2-.7.2-1 .1-.5-.1-1 .2-1.1.7-.1.5.2 1 .7 1.1.6.2 1.2.5 1.3.9.1.4-.2 1-.9 1.7-1.1 1.1-2.5 1.7-3.6 1.9-.4.1-.7.4-.7.8 0 .5.4.8.9.9.9.2 1.7.4 2.1.8.3.3.3.8.5 1.2.2.4.6.6 1.1.6.5 0 1.1-.2 1.8-.2.9 0 1.6.4 2.4.9.5.3 1 .4 1.4.4s.9-.1 1.4-.4c.8-.5 1.5-.9 2.4-.9.7 0 1.3.2 1.8.2.5 0 .9-.2 1.1-.6.2-.4.2-.9.5-1.2.4-.4 1.2-.6 2.1-.8.5-.1.9-.4.9-.9 0-.4-.3-.7-.7-.8-1.1-.2-2.5-.8-3.6-1.9-.7-.7-1-1.3-.9-1.7.1-.4.7-.7 1.3-.9.5-.1.8-.6.7-1.1-.1-.5-.6-.8-1.1-.7-.3.1-.7.1-1-.1.2-.7.3-1.5.3-2.3C17.1 4.1 14.9 2 12 2z"/></svg>
+        <a href="https://t.me/techastraa" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 4L3 11.2l6.6 2.5L17 7.5l-5.2 7.6V20l3.2-3.1 4.2 3.1L21 4z" />
+          </svg>
         </a>
-        <!-- Telegram -->
-        <a href="https://t.me/techastraa" target="_blank" aria-label="Telegram" class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-aubergine hover:bg-marigold hover:text-darkaubergine transition">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <a href="https://wa.me/919720328225" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.8 19.6L3 21z" />
+            <path d="M9.2 8.8c.2-.3.5-.3.7-.1l1 1.2c.2.2.1.5-.1.7l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.7-.1l1.2 1c.2.2.2.5-.1.7-.5.5-1.2.7-1.9.5-1.3-.3-2.7-1.3-3.7-2.6-1-1.3-1.4-2.5-1.1-3.6z" stroke-width="1.5" />
+          </svg>
         </a>
-        <!-- WhatsApp -->
-        <a href="https://wa.me/919720328225" target="_blank" aria-label="WhatsApp" class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-aubergine hover:bg-marigold hover:text-darkaubergine transition">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-        </a>
-        <!-- Email -->
-        <a href="mailto:sarthakyadav8225@gmail.com" aria-label="Email" class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-aubergine hover:bg-marigold hover:text-darkaubergine transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <a href="mailto:sarthakyadav8225@gmail.com" aria-label="Email" class="w-11 h-11 rounded-full glass-pill social-pill flex items-center justify-center text-aubergine">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect width="18" height="14" x="3" y="5" rx="2.5" />
+            <path d="m3.5 6.5 8.5 6.2 8.5-6.2" />
+          </svg>
         </a>
       </div>
 
       <p class="text-xs text-mutedaubergine font-medium">
-        © 2026 Tech Astraa •All Rights Reserved.
+        © <span id="copyright-year">2026</span> Tech Astraa • All Rights Reserved • Built in Uttar Pradesh
       </p>
     </div>
   </footer>
 
-  <!-- PLAN SUMMARY MODAL (Shows Days + 50% Advance ONLY When Selected) -->
-  <div id="booking-modal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-darkaubergine/55 backdrop-blur-md">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl border-2 border-marigold/65 relative modal-pop">
-      <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-icesilver/75 text-aubergine font-bold flex items-center justify-center hover:bg-marigold transition">✕</button>
+  <!-- PLAN SUMMARY MODAL -->
+  <div id="booking-modal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-[60] hidden items-center justify-center p-3.5 sm:p-4 bg-darkaubergine/55 backdrop-blur-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-plan-title" class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl border-[1.5px] border-marigold/70 relative modal-pop">
+      <button type="button" onclick="closeBookingModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-icesilver/80 text-aubergine font-bold flex items-center justify-center hover:bg-aubergine hover:text-white active:scale-90 transition">✕</button>
 
-      <div class="inline-flex items-center gap-1.5 bg-marigold/15 px-3 py-1 rounded-full mb-3">
+      <div class="inline-flex items-center gap-1.5 bg-marigold/[0.14] px-3 py-1 rounded-full mb-3 border border-marigold/30">
         <span class="w-2 h-2 rounded-full bg-marigold"></span>
         <span class="font-mono text-[10px] font-bold uppercase text-aubergine">PLAN SUMMARY</span>
       </div>
@@ -504,7 +1231,6 @@
       <h3 id="modal-plan-title" class="font-display font-bold text-xl sm:text-2xl text-aubergine pr-8 mb-1 leading-snug">Plan Name</h3>
       <p id="modal-plan-cat" class="text-xs font-mono text-mutedaubergine mb-4">Category</p>
 
-      <!-- Breakdown Box -->
       <div class="bg-[#F4F6F8] rounded-2xl p-3.5 sm:p-4 mb-4 border border-aubergine/10 space-y-2.5 text-[13px] sm:text-sm">
         <div class="flex justify-between items-start gap-3">
           <span class="text-mutedaubergine shrink-0">Package Price:</span>
@@ -520,621 +1246,389 @@
         </div>
         <div class="border-t border-aubergine/10 pt-2.5 flex justify-between items-center gap-3">
           <span class="font-semibold text-aubergine">50% Advance:</span>
-          <span id="modal-advance-price" class="font-mono font-bold text-sm text-aubergine bg-marigold/25 border border-marigold/50 px-2.5 py-0.5 rounded-lg">₹0</span>
+          <span id="modal-advance-price" class="font-mono font-bold text-sm text-aubergine bg-marigold/20 border border-marigold/50 px-2.5 py-0.5 rounded-lg">₹0</span>
         </div>
       </div>
 
-      <!-- Extra Terms Note -->
-      <div id="modal-extra-note" class="bg-marigold/10 border border-marigold/30 rounded-xl px-3.5 py-2.5 mb-5 text-xs text-aubergine font-medium leading-relaxed">
-        <!-- Injected by JS -->
-      </div>
+      <div id="modal-extra-note" class="bg-marigold/10 border border-marigold/35 rounded-xl px-3.5 py-2.5 mb-5 text-xs text-aubergine font-medium leading-relaxed"></div>
 
-      <!-- Direct WhatsApp CTA -->
-      <a id="modal-wa-link" href="#" target="_blank" class="ripple-btn btn-marigold w-full py-3.5 px-5 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 text-center">
-        <span>Send Booking Request on WhatsApp</span>
-        <span>→</span>
+      <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-marigold w-full py-3.5 px-5 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 text-center">
+        <span>Send Booking Request on WhatsApp</span><span>→</span>
       </a>
       <p class="text-center text-[11px] text-mutedaubergine mt-2.5">
-        Sends your selected plan to Tech Astraa WhatsApp for instant confirmation & UPI details.
+        Sends your selected plan to Tech Astraa WhatsApp for instant confirmation &amp; UPI details.
       </p>
     </div>
   </div>
 
-  <!-- JAVASCRIPT DATA & INTERACTIVITY -->
+  <!-- JAVASCRIPT -->
   <script>
-    const WHATSAPP_NUMBER = "919720328225";
+    document.documentElement.classList.add("js-ready");
 
+    const WHATSAPP_NUMBER = "919720328225";
+    const LAUNCH_DATE_MS = new Date("2027-01-01T00:00:00+05:30").getTime();
+    const LAUNCH_SLOTS_TOTAL = 5;
+    const LAUNCH_SLOTS_OPEN = 5; // Book hote hi 4, 3, 2, 1, 0 kar dena
+
+    // 1. AUTO RIBBON-CUT + BLAST + CONFETTI ENGINE
+    let introTimers = [];
+    let confettiRaf = null;
+    let particles = [];
+
+    function clearIntroTimers() {
+      introTimers.forEach(id => clearTimeout(id));
+      introTimers = [];
+    }
+
+    function syncBodyScrollLock() {
+      const intro = document.getElementById("launch-intro");
+      const modal = document.getElementById("booking-modal");
+      const introOpen = intro && !intro.classList.contains("hidden-intro") && !intro.classList.contains("curtain-open");
+      const modalOpen = modal && !modal.classList.contains("hidden");
+      document.body.style.overflow = (introOpen || modalOpen) ? "hidden" : "";
+    }
+
+    function fireConfettiBurst() {
+      const canvas = document.getElementById("burst-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const palette = ["#3A0F34", "#D98200", "#F09C12", "#B86E00", "#FFFFFF", "#7B2B6E", "#F6D48B"];
+      const cx = w / 2, cy = h / 2;
+      particles = [];
+      const count = w < 640 ? 90 : 140;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 4 + Math.random() * (w < 640 ? 11 : 16);
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - Math.random() * 2.5,
+          w: 5 + Math.random() * 7,
+          h: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.28,
+          color: palette[i % palette.length],
+          alpha: 1,
+          shape: i % 4 === 0 ? "circle" : "rect"
+        });
+      }
+
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.vx *= 0.965;
+          p.vy = p.vy * 0.97 + 0.24;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (elapsed > 1100) p.alpha = Math.max(0, p.alpha - 0.022);
+          if (p.alpha > 0.02 && p.y < h + 40) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === "circle") {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.w * 0.35, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            }
+            ctx.restore();
+          }
+        }
+        if (alive && elapsed < 3600) {
+          confettiRaf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          confettiRaf = null;
+        }
+      }
+      confettiRaf = requestAnimationFrame(tick);
+    }
+
+    function finishIntroNow() {
+      const intro = document.getElementById("launch-intro");
+      if (!intro) return;
+      clearIntroTimers();
+      intro.classList.add("curtain-open");
+      syncBodyScrollLock();
+      introTimers.push(setTimeout(() => {
+        intro.classList.add("hidden-intro");
+        if (confettiRaf) { cancelAnimationFrame(confettiRaf); confettiRaf = null; }
+        syncBodyScrollLock();
+      }, 760));
+    }
+
+    function playLaunchIntro() {
+      const intro = document.getElementById("launch-intro");
+      if (!intro) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        intro.classList.add("hidden-intro");
+        syncBodyScrollLock();
+        return;
+      }
+      clearIntroTimers();
+      intro.classList.remove("hidden-intro", "snip-ready", "snip-cut", "intro-boom", "curtain-open");
+      void intro.offsetWidth;
+      syncBodyScrollLock();
+
+      introTimers.push(setTimeout(() => intro.classList.add("snip-ready"), 420));
+      introTimers.push(setTimeout(() => intro.classList.add("snip-cut"), 950));
+      introTimers.push(setTimeout(() => {
+        intro.classList.add("intro-boom");
+        fireConfettiBurst();
+      }, 1080));
+      introTimers.push(setTimeout(() => finishIntroNow(), 2950));
+      introTimers.push(setTimeout(() => {
+        intro.classList.add("hidden-intro");
+        syncBodyScrollLock();
+      }, 4300));
+    }
+
+    function replayLaunchIntro() {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      playLaunchIntro();
+    }
+
+    // 2. COUNTDOWN + LAUNCH SLOTS
+    function renderLaunchSlots() {
+      const textEl = document.getElementById("slots-text");
+      const dotsEl = document.getElementById("slots-dots");
+      if (!textEl || !dotsEl) return;
+      textEl.textContent = `${LAUNCH_SLOTS_OPEN} / ${LAUNCH_SLOTS_TOTAL} Open`;
+      let html = "";
+      for (let i = 0; i < LAUNCH_SLOTS_TOTAL; i++) {
+        const open = i < LAUNCH_SLOTS_OPEN;
+        html += `<span class="w-3.5 h-3.5 rounded-full border ${open ? "bg-brightmarigold border-deepgold shadow-sm" : "bg-aubergine/20 border-aubergine/30"}" title="${open ? "Available" : "Booked"}"></span>`;
+      }
+      dotsEl.innerHTML = html;
+    }
+
+    function updateCountdown() {
+      const diff = LAUNCH_DATE_MS - Date.now();
+      const pad = n => String(Math.max(0, n)).padStart(2, "0");
+      if (diff <= 0) {
+        document.getElementById("countdown-heading").textContent = "Tech Astraa is LIVE!";
+        document.getElementById("hero-status-label").textContent = "OFFICIALLY LIVE • FIRST 5 BUSINESSES SPECIAL OFFER";
+        ["cd-days","cd-hours","cd-mins","cd-secs"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      document.getElementById("cd-days").textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById("cd-hours").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById("cd-mins").textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById("cd-secs").textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+
+    // 3. MINI BOT SIMULATOR
+    const BOT_DEMOS = {
+      price: {
+        user: "Price?",
+        reply: "Hi! Tech Astraa starting plans:\n• WA Auto-Reply Bot: ₹1,999\n• Smart Dairy Sheet: ₹1,499\n• Custom Sheet CRM: ₹3,499\n• Custom AI Logic: ₹2,999+\n\nScroll to Pricing or reply with your problem!"
+      },
+      dairy: {
+        user: "Dairy Slip",
+        reply: "Batch Run Complete ✓\n• 85 farmer milk slips converted to PDF\n• Saved inside Google Drive folder\n• Sample: Kisan #14 — Total ₹4,280 (Ready to send on WhatsApp)"
+      },
+      showroom: {
+        user: "Showroom Lead",
+        reply: "New Enquiry Alert (Sample)\n• Source: Animated Showroom Site\n• Option: EMI + Exchange\n• Status: Saved to Google Sheet 'Leads' tab ✓"
+      }
+    };
+    let botTimer = null;
+
+    function triggerBotDemo(key) {
+      const flow = BOT_DEMOS[key];
+      const chat = document.getElementById("bot-chat-body");
+      if (!flow || !chat) return;
+      document.querySelectorAll(".demo-btn").forEach(btn => {
+        btn.className = `demo-btn ${btn.dataset.demo === key ? "tab-active" : "tab-inactive"} px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold`;
+      });
+      if (botTimer) clearTimeout(botTimer);
+      chat.innerHTML = `
+        <div class="flex justify-end bubble-in">
+          <div class="bg-aubergine text-white text-xs px-3.5 py-2 rounded-2xl rounded-tr-sm max-w-[82%] shadow-sm font-medium">${flow.user}</div>
+        </div>
+        <div id="bot-typing" class="flex justify-start bubble-in">
+          <div class="bg-white border border-aubergine/10 px-3.5 py-2.5 rounded-2xl rounded-tl-sm flex items-center gap-1 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-marigold t-dot-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-marigold t-dot-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-marigold t-dot-3"></span>
+          </div>
+        </div>`;
+      botTimer = setTimeout(() => {
+        const typing = document.getElementById("bot-typing");
+        if (typing) typing.remove();
+        const msg = document.createElement("div");
+        msg.className = "flex justify-start bubble-in";
+        msg.innerHTML = `<div class="bg-white border border-marigold/40 text-aubergine text-[11.5px] leading-relaxed px-3.5 py-2.5 rounded-2xl rounded-tl-sm max-w-[88%] shadow-sm whitespace-pre-line font-medium"></div>`;
+        msg.firstChild.textContent = flow.reply;
+        chat.appendChild(msg);
+        chat.scrollTop = chat.scrollHeight;
+      }, 460);
+    }
+
+    // 4. BEFORE VS AFTER SLIDER
+    function initCompareSlider() {
+      const stage = document.getElementById("compare-stage");
+      const range = document.getElementById("compare-range");
+      if (!stage || !range) return;
+      const sync = () => stage.style.setProperty("--pos", `${range.value}%`);
+      range.addEventListener("input", sync);
+      sync();
+    }
+
+    // 5. TIME-SAVED ESTIMATOR
+    const CALC_PROFILES = {
+      messages: { label: "Messages & Leads", minsEach: 1.5, recTitle: "WhatsApp & AI Bots", recDesc: "Instant menus, pricing replies, and automatic lead capture straight into Google Sheets." },
+      slips: { label: "Bills & Dairy Slips", minsEach: 2.5, recTitle: "Parchi-Killer / Smart Dairy Suite", recDesc: "Protected formulas plus one-click batch PDF slip generation saved directly in Google Drive." },
+      bookings: { label: "Bookings & Registers", minsEach: 2.0, recTitle: "Custom Sheet CRM & Booking Bot", recDesc: "Replace paper registers with slot booking, live daily sheets, and automated follow-up alerts." }
+    };
+    let activeCalcKey = "messages";
+
+    function updateCalculator() {
+      const slider = document.getElementById("calc-volume");
+      if (!slider) return;
+      const count = Number(slider.value);
+      const pct = ((count - Number(slider.min)) / (Number(slider.max) - Number(slider.min))) * 100;
+      slider.style.setProperty("--pct", `${pct}%`);
+      const p = CALC_PROFILES[activeCalcKey];
+      const monthlyHrs = Math.round((count * p.minsEach * 0.7 * 30) / 60);
+      document.getElementById("calc-volume-badge").textContent = `${count} / day`;
+      document.getElementById("calc-hours").textContent = `~${monthlyHrs} hrs`;
+      document.getElementById("calc-rec-title").textContent = p.recTitle;
+      document.getElementById("calc-rec-desc").textContent = p.recDesc;
+    }
+
+    function setCalcType(key) {
+      activeCalcKey = key;
+      document.querySelectorAll(".calc-pill").forEach(btn => {
+        btn.className = `calc-pill ${btn.dataset.calc === key ? "tab-active" : "tab-inactive"} px-4 py-2 rounded-full text-xs sm:text-sm font-bold`;
+      });
+      updateCalculator();
+    }
+
+    function sendCalcToWhatsApp() {
+      const count = document.getElementById("calc-volume").value;
+      const p = CALC_PROFILES[activeCalcKey];
+      const hrs = document.getElementById("calc-hours").textContent;
+      const text = `Hi Sarthak! I tried the Tech Astraa Estimator:\n\n- Task Type: ${p.label}\n- Daily Volume: ~${count}/day\n- Estimated Time Saved: ${hrs}/month\n- Suggested System: ${p.recTitle}\n\nPlease share how we can build this!`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // 6. PRICING DATA (8 CATEGORIES, 33 PLANS)
     const PRICING_DATA = [
       {
-        id: "voice",
-        cleanName: "AI Voice Calling",
-        label: "🎙️ AI Voice Calling",
+        id: "voice", cleanName: "AI Voice Calling", label: "🎙️ AI Voice Calling",
         bannerLeft: "24×7 Smart AI Voice Calling Agents with n8n Automation",
         bannerRight: "50% Advance + Telephony KYC • Hindi, Hinglish & English",
         footerNote: "TECH STACK: Natural Indian Hindi-Hinglish Voice AI • Real-Time n8n Workflows • +91 Dedicated Business Number • WhatsApp & Sheet Auto-Sync",
         plans: [
-          {
-            badge: "PLAN 1",
-            name: "AI Inbound Receptionist",
-            tagline: "24×7 Smart Call Receiver",
-            setupText: "₹6,999",
-            monthlyText: "₹1,999/mo",
-            advanceText: "₹3,500",
-            timeline: "30–35 Days",
-            extraNote: "Requires 50% advance + Telephony KYC to activate your +91 AI business number.",
-            highlightStat: "200 Mins Free/mo (₹6/min after)",
-            featured: false,
-            features: [
-              "24×7 Hindi, Hinglish & English Voice AI",
-              "Instant FAQ, Fees & Timing Answers",
-              "n8n Auto-Sync: Call Summary → Google Sheet",
-              "n8n Trigger: Instant WhatsApp Lead Alert"
-            ]
-          },
-          {
-            badge: "PLAN 2",
-            name: "AI Outbound Lead Caller",
-            tagline: "30-Second Auto Lead Follow-Up",
-            setupText: "₹9,999",
-            monthlyText: "₹2,499/mo",
-            advanceText: "₹5,000",
-            timeline: "35–40 Days",
-            extraNote: "Requires 50% advance + Telephony KYC to activate outbound AI lead calling.",
-            highlightStat: "400 Mins Free/mo (₹5.5/min after)",
-            featured: false,
-            features: [
-              "n8n Webhook: Calls Ad/Site Leads in 30 Sec",
-              "Smart Lead Qualification & Filtering",
-              "Auto Hot-Lead Tagging & Sheet Update",
-              "Custom Indian Male/Female Voice Tone"
-            ]
-          },
-          {
-            badge: "PLAN 3",
-            name: "AI Appointment & Booking Agent",
-            tagline: "Inbound + Outbound Booking Bot",
-            setupText: "₹12,999",
-            monthlyText: "₹2,999/mo",
-            advanceText: "₹6,500",
-            timeline: "40–45 Days",
-            extraNote: "Requires 50% advance + Telephony KYC. Includes live Calendar & Sheet sync.",
-            highlightStat: "600 Mins Free/mo (₹5.5/min after)",
-            featured: false,
-            features: [
-              "Live Slot Check & Appointment Booking",
-              "n8n Workflow: Auto Calendar & Sheet Sync",
-              "Automated Reminder & Confirmation Calls",
-              "Post-Call WhatsApp Brochure & Map Send"
-            ]
-          },
-          {
-            badge: "★ VIP ENTERPRISE",
-            name: "Enterprise AI Call Center",
-            tagline: "Multi-Agent High-Volume Calling",
-            setupText: "₹19,999 – ₹24,999",
-            monthlyText: "₹4,999/mo",
-            advanceText: "₹10,000",
-            timeline: "45–60 Days",
-            extraNote: "Enterprise build: 50% advance + Telephony KYC. Custom CRM/Supabase pipelines included.",
-            highlightStat: "1,500 Mins Free/mo (₹5/min after)",
-            featured: true,
-            features: [
-              "Multiple AI Agents (Sales + Support + EMI)",
-              "Custom n8n Pipelines: CRM / Supabase Sync",
-              "Full Call Recording & Sentiment Analysis",
-              "7-Day Weekly Call Analytics Dashboard"
-            ]
-          }
+          { badge: "PLAN 1", name: "AI Inbound Receptionist", tagline: "24×7 Smart Call Receiver", setupText: "₹6,999", monthlyText: "₹1,999/mo", advanceText: "₹3,500", timeline: "30–35 Days", extraNote: "Requires 50% advance + Telephony KYC to activate your +91 AI business number.", highlightStat: "200 Mins Free/mo (₹6/min after)", featured: false, features: ["24×7 Hindi, Hinglish & English Voice AI", "Instant FAQ, Fees & Timing Answers", "n8n Auto-Sync: Call Summary → Google Sheet", "n8n Trigger: Instant WhatsApp Lead Alert"] },
+          { badge: "PLAN 2", name: "AI Outbound Lead Caller", tagline: "30-Second Auto Lead Follow-Up", setupText: "₹9,999", monthlyText: "₹2,499/mo", advanceText: "₹5,000", timeline: "35–40 Days", extraNote: "Requires 50% advance + Telephony KYC to activate outbound AI lead calling.", highlightStat: "400 Mins Free/mo (₹5.5/min after)", featured: false, features: ["n8n Webhook: Calls Ad/Site Leads in 30 Sec", "Smart Lead Qualification & Filtering", "Auto Hot-Lead Tagging & Sheet Update", "Custom Indian Male/Female Voice Tone"] },
+          { badge: "PLAN 3", name: "AI Appointment & Booking Agent", tagline: "Inbound + Outbound Booking Bot", setupText: "₹12,999", monthlyText: "₹2,999/mo", advanceText: "₹6,500", timeline: "40–45 Days", extraNote: "Requires 50% advance + Telephony KYC. Includes live Calendar & Sheet sync.", highlightStat: "600 Mins Free/mo (₹5.5/min after)", featured: false, features: ["Live Slot Check & Appointment Booking", "n8n Workflow: Auto Calendar & Sheet Sync", "Automated Reminder & Confirmation Calls", "Post-Call WhatsApp Brochure & Map Send"] },
+          { badge: "★ VIP ENTERPRISE", name: "Enterprise AI Call Center", tagline: "Multi-Agent High-Volume Calling", setupText: "₹19,999 – ₹24,999", monthlyText: "₹4,999/mo", advanceText: "₹10,000", timeline: "45–60 Days", extraNote: "Enterprise build: 50% advance + Telephony KYC. Custom CRM/Supabase pipelines included.", highlightStat: "1,500 Mins Free/mo (₹5/min after)", featured: true, features: ["Multiple AI Agents (Sales + Support + EMI)", "Custom n8n Pipelines: CRM / Supabase Sync", "Full Call Recording & Sentiment Analysis", "7-Day Weekly Call Analytics Dashboard"] }
         ]
       },
       {
-        id: "chatbots",
-        cleanName: "WhatsApp & AI Bots",
-        label: "💬 WhatsApp & AI Bots",
+        id: "chatbots", cleanName: "WhatsApp & AI Bots", label: "💬 WhatsApp & AI Bots",
         bannerLeft: "24×7 AI Chatbots & WhatsApp Auto-Reply Bots — Instant Replies",
         bannerRight: "50% Advance on Setup • Client-Owned API Keys",
-        footerNote: "TRANSPARENCY RULE: Client-Owned AI & WhatsApp Cloud API Keys (Direct Billing at Actuals) • Zero Hidden Markup • 100% Data Ownership",
+        footerNote: "TRANSPARENCY RULE: Client-Owned AI & WhatsApp Cloud API Keys (Direct Billing at Actuals) • Zero Hidden Markup • Full Data Ownership",
         plans: [
-          {
-            badge: "PLAN 1",
-            name: "Basic WhatsApp Auto-Reply Bot",
-            tagline: "Menu & Keyword Based Auto-Reply",
-            setupText: "₹1,999",
-            monthlyText: "₹499/mo",
-            advanceText: "₹1,000",
-            timeline: "3–5 Days",
-            extraNote: "Zero API cost on WhatsApp Business. 50% advance to start setup.",
-            highlightStat: "Zero API Cost on WhatsApp Business",
-            featured: false,
-            features: [
-              "Instant Menu, Rate List & Timing Reply",
-              "Auto Google Map Location & Welcome Msg",
-              "Quick Reply Buttons Setup",
-              "Zero API Cost on WhatsApp Business"
-            ]
-          },
-          {
-            badge: "PLAN 2",
-            name: "Website AI Chat Assistant",
-            tagline: "24×7 Smart Q&A Website Widget",
-            setupText: "₹2,999",
-            monthlyText: "₹799/mo",
-            advanceText: "₹1,500",
-            timeline: "5–7 Days",
-            extraNote: "Client-owned AI API key billed at actuals. 50% advance to start.",
-            highlightStat: "Trained on Your PDFs & Rate List",
-            featured: false,
-            features: [
-              "24×7 AI Chat Widget on Your Website",
-              "Trained on Your PDFs, Brochure & Prices",
-              "Natural Hindi, Hinglish & English Replies",
-              "Auto Lead Capture → Google Sheet"
-            ]
-          },
-          {
-            badge: "PLAN 3",
-            name: "AI WhatsApp + Website Combo Bot",
-            tagline: "Unified AI Brain + Lead Capture",
-            setupText: "₹4,999",
-            monthlyText: "₹1,299/mo",
-            advanceText: "₹2,500",
-            timeline: "7–10 Days",
-            extraNote: "Client-owned AI & WhatsApp Cloud API keys billed directly at actuals.",
-            highlightStat: "Single AI Brain on WhatsApp & Web",
-            featured: false,
-            features: [
-              "Single AI Brain on WhatsApp & Website",
-              "Product/Course Info & Brochure Auto-Send",
-              "Smart Appointment & Inquiry Booking",
-              "Instant Hot-Lead WhatsApp Alert to Owner"
-            ]
-          },
-          {
-            badge: "★ VIP PLAN 4",
-            name: "Multi-Channel AI Bot + CRM",
-            tagline: "WhatsApp + Instagram DM + Web + CRM",
-            setupText: "₹7,999 – ₹9,999",
-            monthlyText: "₹1,999/mo",
-            advanceText: "₹4,000",
-            timeline: "15–25 Days",
-            extraNote: "Omnichannel AI build. Client-owned Meta/AI API keys billed at actuals.",
-            highlightStat: "Omnichannel AI + Full CRM Sync",
-            featured: true,
-            features: [
-              "Omnichannel AI (WhatsApp, Insta & Web)",
-              "Live Order Status & Database Integration",
-              "Full CRM Sync & Automated Follow-Ups",
-              "Weekly Chat & Lead Conversion Analytics"
-            ]
-          }
+          { badge: "PLAN 1", name: "Basic WhatsApp Auto-Reply Bot", tagline: "Menu & Keyword Based Auto-Reply", setupText: "₹1,999", monthlyText: "₹499/mo", advanceText: "₹1,000", timeline: "3–5 Days", extraNote: "Zero API cost on WhatsApp Business. 50% advance to start setup.", highlightStat: "Zero API Cost on WhatsApp Business", featured: false, features: ["Instant Menu, Rate List & Timing Reply", "Auto Google Map Location & Welcome Msg", "Quick Reply Buttons Setup", "Zero API Cost on WhatsApp Business"] },
+          { badge: "PLAN 2", name: "Website AI Chat Assistant", tagline: "24×7 Smart Q&A Website Widget", setupText: "₹2,999", monthlyText: "₹799/mo", advanceText: "₹1,500", timeline: "5–7 Days", extraNote: "Client-owned AI API key billed at actuals. 50% advance to start.", highlightStat: "Trained on Your PDFs & Rate List", featured: false, features: ["24×7 AI Chat Widget on Your Website", "Trained on Your PDFs, Brochure & Prices", "Natural Hindi, Hinglish & English Replies", "Auto Lead Capture → Google Sheet"] },
+          { badge: "PLAN 3", name: "AI WhatsApp + Website Combo Bot", tagline: "Unified AI Brain + Lead Capture", setupText: "₹4,999", monthlyText: "₹1,299/mo", advanceText: "₹2,500", timeline: "7–10 Days", extraNote: "Client-owned AI & WhatsApp Cloud API keys billed directly at actuals.", highlightStat: "Single AI Brain on WhatsApp & Web", featured: false, features: ["Single AI Brain on WhatsApp & Website", "Product/Course Info & Brochure Auto-Send", "Smart Appointment & Inquiry Booking", "Instant Hot-Lead WhatsApp Alert to Owner"] },
+          { badge: "★ VIP PLAN 4", name: "Multi-Channel AI Bot + CRM", tagline: "WhatsApp + Instagram DM + Web + CRM", setupText: "₹7,999 – ₹9,999", monthlyText: "₹1,999/mo", advanceText: "₹4,000", timeline: "15–25 Days", extraNote: "Omnichannel AI build. Client-owned Meta/AI API keys billed at actuals.", highlightStat: "Omnichannel AI + Full CRM Sync", featured: true, features: ["Omnichannel AI (WhatsApp, Insta & Web)", "Live Order Status & Database Integration", "Full CRM Sync & Automated Follow-Ups", "Weekly Chat & Lead Conversion Analytics"] }
         ]
       },
       {
-        id: "n8n",
-        cleanName: "n8n Automation",
-        label: "⚡ n8n Automation",
+        id: "n8n", cleanName: "n8n Automation", label: "⚡ n8n Automation",
         bannerLeft: "n8n Workflow Automation — Automate Daily Business Operations",
         bannerRight: "50% Advance on Setup • Custom End-to-End Pipelines",
         footerNote: "USE CASES: 5-Sec Lead-to-WhatsApp Bot • Auto PDF Invoices & Reminders • Daily 9 PM Owner Summary • AI Hinglish Support",
         plans: [
-          {
-            badge: "PLAN 1",
-            name: "Single Workflow Starter",
-            tagline: "1 Trigger → 1 Automated Action",
-            setupText: "₹2,499",
-            monthlyText: "₹699/mo",
-            advanceText: "₹1,250",
-            timeline: "3–7 Days",
-            extraNote: "50% advance to start. Includes 1 complete automated n8n workflow.",
-            highlightStat: "1 Complete n8n Workflow Setup",
-            featured: false,
-            features: [
-              "1 Complete n8n Workflow Setup",
-              "Ad/Site Lead → Google Sheet + WhatsApp",
-              "Instant Error Alert & Uptime Check",
-              "1 Monthly Tweak Included"
-            ]
-          },
-          {
-            badge: "PLAN 2",
-            name: "Business Operations Pack",
-            tagline: "3–4 Connected Workflows",
-            setupText: "₹4,999",
-            monthlyText: "₹1,299/mo",
-            advanceText: "₹2,500",
-            timeline: "7–12 Days",
-            extraNote: "50% advance to start. Ideal for auto invoices, reminders & daily reports.",
-            highlightStat: "Auto Invoices + Daily 9 PM Report",
-            featured: false,
-            features: [
-              "Lead Capture + Auto WhatsApp Follow-Up",
-              "Auto PDF Invoice & Email/WhatsApp Send",
-              "Payment Reminder & Daily 9 PM Report",
-              "Priority Monitoring & Bug Fixes"
-            ]
-          },
-          {
-            badge: "PLAN 3",
-            name: "AI-Powered n8n Agent",
-            tagline: "n8n + Smart AI Integration",
-            setupText: "₹7,999",
-            monthlyText: "₹1,999/mo",
-            advanceText: "₹4,000",
-            timeline: "10–15 Days",
-            extraNote: "AI API tokens billed separately at actuals. 50% advance on setup.",
-            highlightStat: "AI Bill/Receipt Photo → Sheet Extractor",
-            featured: false,
-            features: [
-              "AI WhatsApp & Email Auto-Responder",
-              "Replies From Your Price List & PDFs",
-              "AI Bill/Receipt Photo → Sheet Extractor",
-              "Smart Lead Scoring (AI tokens separate)"
-            ]
-          },
-          {
-            badge: "★ VIP SUITE",
-            name: "Full Company Suite",
-            tagline: "8–10+ Custom End-to-End Pipelines",
-            setupText: "₹12,999 – ₹16,999",
-            monthlyText: "₹2,999/mo",
-            advanceText: "₹6,500",
-            timeline: "20–30 Days (Up to 1 Month)",
-            extraNote: "Enterprise automation suite with dedicated node & 24×7 monitoring.",
-            highlightStat: "Dedicated Node + 24×7 Monitoring",
-            featured: true,
-            features: [
-              "Unlimited Custom Multi-Step Pipelines",
-              "CRM, Supabase & Accounting Sync",
-              "Weekly Automated PDF & WhatsApp KPI",
-              "Dedicated Node + 24×7 Monitoring"
-            ]
-          }
+          { badge: "PLAN 1", name: "Single Workflow Starter", tagline: "1 Trigger → 1 Automated Action", setupText: "₹2,499", monthlyText: "₹699/mo", advanceText: "₹1,250", timeline: "3–7 Days", extraNote: "50% advance to start. Includes 1 complete automated n8n workflow.", highlightStat: "1 Complete n8n Workflow Setup", featured: false, features: ["1 Complete n8n Workflow Setup", "Ad/Site Lead → Google Sheet + WhatsApp", "Instant Error Alert & Uptime Check", "1 Monthly Tweak Included"] },
+          { badge: "PLAN 2", name: "Business Operations Pack", tagline: "3–4 Connected Workflows", setupText: "₹4,999", monthlyText: "₹1,299/mo", advanceText: "₹2,500", timeline: "7–12 Days", extraNote: "50% advance to start. Ideal for auto invoices, reminders & daily reports.", highlightStat: "Auto Invoices + Daily 9 PM Report", featured: false, features: ["Lead Capture + Auto WhatsApp Follow-Up", "Auto PDF Invoice & Email/WhatsApp Send", "Payment Reminder & Daily 9 PM Report", "Priority Monitoring & Bug Fixes"] },
+          { badge: "PLAN 3", name: "AI-Powered n8n Agent", tagline: "n8n + Smart AI Integration", setupText: "₹7,999", monthlyText: "₹1,999/mo", advanceText: "₹4,000", timeline: "10–15 Days", extraNote: "AI API tokens billed separately at actuals. 50% advance on setup.", highlightStat: "AI Bill/Receipt Photo → Sheet Extractor", featured: false, features: ["AI WhatsApp & Email Auto-Responder", "Replies From Your Price List & PDFs", "AI Bill/Receipt Photo → Sheet Extractor", "Smart Lead Scoring (AI tokens separate)"] },
+          { badge: "★ VIP SUITE", name: "Full Company Suite", tagline: "8–10+ Custom End-to-End Pipelines", setupText: "₹12,999 – ₹16,999", monthlyText: "₹2,999/mo", advanceText: "₹6,500", timeline: "20–30 Days (Up to 1 Month)", extraNote: "Enterprise automation suite with dedicated node & 24×7 monitoring.", highlightStat: "Dedicated Node + 24×7 Monitoring", featured: true, features: ["Unlimited Custom Multi-Step Pipelines", "CRM, Supabase & Accounting Sync", "Weekly Automated PDF & WhatsApp KPI", "Dedicated Node + 24×7 Monitoring"] }
         ]
       },
       {
-        id: "websites",
-        cleanName: "Websites & Web Apps",
-        label: "🌐 Websites & Apps",
+        id: "websites", cleanName: "Websites & Web Apps", label: "🌐 Websites & Apps",
         bannerLeft: "Custom Websites, WhatsApp & AI Business Automation",
         bannerRight: "50% Advance on Setup • Domain & Hosting Separate",
         footerNote: "ADD-ONS: Domain + SSL (₹800–₹1,000/yr) | Google Maps Linking (+₹799) | Form-to-Sheet Automation (+₹999) | UPI Payment & Receipt (+₹1,499) | Extra Page/Catalog (+₹799)",
         plans: [
-          {
-            badge: "PLAN 1",
-            name: "Digital Shop",
-            tagline: "Single Page + Direct WhatsApp",
-            setupText: "₹1,999",
-            monthlyText: "₹399/mo (Optional)",
-            advanceText: "₹1,000",
-            timeline: "5–7 Days",
-            extraNote: "Domain + SSL (₹800–₹1,000/yr) & Hosting charges separate if custom domain needed.",
-            highlightStat: "1-Page Fast Mobile Website",
-            featured: false,
-            features: [
-              "1-Page Fast Mobile Website",
-              "Gallery, Timing & Google Map",
-              "Direct WhatsApp Order Button",
-              "Basic Local SEO Setup"
-            ]
-          },
-          {
-            badge: "PLAN 2",
-            name: "Smart Business + Auto-Lead",
-            tagline: "Multi-Page + Data Capture",
-            setupText: "₹3,499",
-            monthlyText: "₹799/mo (Optional)",
-            advanceText: "₹1,750",
-            timeline: "10–15 Days",
-            extraNote: "Domain & Hosting charges separate. Includes Google Sheet lead sync.",
-            highlightStat: "Form → Auto Google Sheet Sync",
-            featured: false,
-            features: [
-              "3–4 Pages Business Website",
-              "Form → Auto Google Sheet Sync",
-              "Instant WhatsApp / Email Lead Alert",
-              "Appointment & Inquiry Tracking"
-            ]
-          },
-          {
-            badge: "PLAN 3",
-            name: "Catalog & Order Automation",
-            tagline: "Live Menu/Stock + Auto-Bill",
-            setupText: "₹5,499",
-            monthlyText: "₹1,199/mo (Optional)",
-            advanceText: "₹2,750",
-            timeline: "12–20 Days",
-            extraNote: "Domain & Hosting charges separate. Live product catalog synced via Google Sheet.",
-            highlightStat: "Cart to Itemized WhatsApp Order",
-            featured: false,
-            features: [
-              "Interactive Digital Product Catalog",
-              "Cart to Itemized WhatsApp Order",
-              "Live Rate/Stock Sync via Sheet",
-              "Auto-Invoice & Order Summary"
-            ]
-          },
-          {
-            badge: "★ VIP WEB APP",
-            name: "Full Web App + AI",
-            tagline: "High-Skill Custom System",
-            setupText: "₹8,999 – ₹11,999",
-            monthlyText: "₹1,499 – ₹1,999/mo (Optional)",
-            advanceText: "₹4,500",
-            timeline: "20–30 Days (Up to 1 Month)",
-            extraNote: "Domain & Hosting charges separate. Includes custom Admin Dashboard + AI setup.",
-            highlightStat: "Custom Web App + Admin Dashboard",
-            featured: true,
-            features: [
-              "Custom Web App + Admin Dashboard",
-              "AI & WhatsApp Auto-Reply System",
-              "Smart Booking & Ledger Integration",
-              "Weekly Traffic & Lead Analytics"
-            ]
-          }
+          { badge: "PLAN 1", name: "Digital Shop", tagline: "Single Page + Direct WhatsApp", setupText: "₹1,999", monthlyText: "₹399/mo (Optional)", advanceText: "₹1,000", timeline: "5–7 Days", extraNote: "Domain + SSL (₹800–₹1,000/yr) & Hosting charges separate if custom domain needed.", highlightStat: "1-Page Fast Mobile Website", featured: false, features: ["1-Page Fast Mobile Website", "Gallery, Timing & Google Map", "Direct WhatsApp Order Button", "Basic Local SEO Setup"] },
+          { badge: "PLAN 2", name: "Smart Business + Auto-Lead", tagline: "Multi-Page + Data Capture", setupText: "₹3,499", monthlyText: "₹799/mo (Optional)", advanceText: "₹1,750", timeline: "10–15 Days", extraNote: "Domain & Hosting charges separate. Includes Google Sheet lead sync.", highlightStat: "Form → Auto Google Sheet Sync", featured: false, features: ["3–4 Pages Business Website", "Form → Auto Google Sheet Sync", "Instant WhatsApp / Email Lead Alert", "Appointment & Inquiry Tracking"] },
+          { badge: "PLAN 3", name: "Catalog & Order Automation", tagline: "Live Menu/Stock + Auto-Bill", setupText: "₹5,499", monthlyText: "₹1,199/mo (Optional)", advanceText: "₹2,750", timeline: "12–20 Days", extraNote: "Domain & Hosting charges separate. Live product catalog synced via Google Sheet.", highlightStat: "Cart to Itemized WhatsApp Order", featured: false, features: ["Interactive Digital Product Catalog", "Cart to Itemized WhatsApp Order", "Live Rate/Stock Sync via Sheet", "Auto-Invoice & Order Summary"] },
+          { badge: "★ VIP WEB APP", name: "Full Web App + AI", tagline: "High-Skill Custom System", setupText: "₹8,999 – ₹11,999", monthlyText: "₹1,499 – ₹1,999/mo (Optional)", advanceText: "₹4,500", timeline: "20–30 Days (Up to 1 Month)", extraNote: "Domain & Hosting charges separate. Includes custom Admin Dashboard + AI setup.", highlightStat: "Custom Web App + Admin Dashboard", featured: true, features: ["Custom Web App + Admin Dashboard", "AI & WhatsApp Auto-Reply System", "Smart Booking & Ledger Integration", "Weekly Traffic & Lead Analytics"] }
         ]
       },
       {
-        id: "gbp",
-        cleanName: "Google Maps & Local SEO",
-        label: "📍 Google Maps & SEO",
-        bannerLeft: "Digital Growth & Local SEO — Rank #1 on Google Maps",
+        id: "gbp", cleanName: "Google Maps & Local SEO", label: "📍 Google Maps & SEO",
+        bannerLeft: "Digital Growth & Local SEO — Boost Google Maps Visibility",
         bannerRight: "50% Advance on Setup • Domain/Hosting extra for web plans",
-        footerNote: "LOCAL SEO GUARANTEE: Complete Keyword Optimization, Weekly Google Posts, Review SEO Replies & Monthly Call/Direction Growth Reports.",
+        footerNote: "LOCAL SEO SCOPE: Complete Keyword Optimization, Weekly Google Posts, Review SEO Replies & Monthly Call/Direction Reports.",
         plans: [
-          {
-            badge: "PLAN 1",
-            name: "GBP Lite",
-            tagline: "Chhoti Dukan / Budget Level",
-            setupText: "₹1,999",
-            monthlyText: "₹799/mo",
-            advanceText: "₹1,000",
-            timeline: "5–7 Days",
-            extraNote: "50% advance to start. Includes Google Maps verification & profile setup.",
-            highlightStat: "Google Maps Setup & Verification",
-            featured: false,
-            features: [
-              "Google Maps Setup & Verification",
-              "2 Posts Per Month",
-              "Review Replies & Support",
-              "Basic Profile Protection"
-            ]
-          },
-          {
-            badge: "PLAN 2",
-            name: "GBP Growth",
-            tagline: "No Website — Full SEO & Active Maps",
-            setupText: "₹2,499",
-            monthlyText: "₹1,499/mo",
-            advanceText: "₹1,250",
-            timeline: "7–10 Days",
-            extraNote: "50% advance to start. Complete local keyword SEO without needing a website.",
-            highlightStat: "Full Local SEO & Weekly Posts",
-            featured: false,
-            features: [
-              "Full Local SEO & Keyword Optimization",
-              "4 Posts Per Month (Weekly 1)",
-              "Review SEO Replies & Photos Update",
-              "Monthly Performance Report"
-            ]
-          },
-          {
-            badge: "PLAN 3",
-            name: "Website + GBP Combo",
-            tagline: "Digital Brand — Web & Maps",
-            setupText: "₹4,999",
-            monthlyText: "₹1,999/mo",
-            advanceText: "₹2,500",
-            timeline: "15–30 Days",
-            extraNote: "Domain & Hosting charges separate. Full custom website + verified GBP setup.",
-            highlightStat: "Verified GBP + Mobile Website",
-            featured: false,
-            features: [
-              "Verified GBP + Custom Website Linking",
-              "Custom Mobile-Friendly Site",
-              "WhatsApp & Maps Integration",
-              "4 Posts/Month & Monthly Reports"
-            ]
-          },
-          {
-            badge: "★ VIP PRO",
-            name: "Business Pro + 7-Day Data",
-            tagline: "Weekly Analytics & Max Growth",
-            setupText: "₹5,999",
-            monthlyText: "₹2,499/mo (No Web: ₹2,999 / ₹1,799/mo)",
-            advanceText: "₹3,000",
-            timeline: "15–30 Days",
-            extraNote: "Domain & Hosting charges separate for website plan. Includes 7-day WhatsApp analytics.",
-            highlightStat: "7-Day WhatsApp Analytics + Full Setup",
-            featured: true,
-            features: [
-              "Custom Website + Full GBP Setup",
-              "7-Day Performance Analytics (WhatsApp)",
-              "Weekly Optimization (Calls & Directions)",
-              "Priority 24/7 Tech & Backup Support"
-            ]
-          }
+          { badge: "PLAN 1", name: "GBP Lite", tagline: "Chhoti Dukan / Budget Level", setupText: "₹1,999", monthlyText: "₹799/mo", advanceText: "₹1,000", timeline: "5–7 Days", extraNote: "50% advance to start. Includes Google Maps verification & profile setup.", highlightStat: "Google Maps Setup & Verification", featured: false, features: ["Google Maps Setup & Verification", "2 Posts Per Month", "Review Replies & Support", "Basic Profile Protection"] },
+          { badge: "PLAN 2", name: "GBP Growth", tagline: "No Website — Full SEO & Active Maps", setupText: "₹2,499", monthlyText: "₹1,499/mo", advanceText: "₹1,250", timeline: "7–10 Days", extraNote: "50% advance to start. Complete local keyword SEO without needing a website.", highlightStat: "Full Local SEO & Weekly Posts", featured: false, features: ["Full Local SEO & Keyword Optimization", "4 Posts Per Month (Weekly 1)", "Review SEO Replies & Photos Update", "Monthly Performance Report"] },
+          { badge: "PLAN 3", name: "Website + GBP Combo", tagline: "Digital Brand — Web & Maps", setupText: "₹4,999", monthlyText: "₹1,999/mo", advanceText: "₹2,500", timeline: "15–30 Days", extraNote: "Domain & Hosting charges separate. Full custom website + verified GBP setup.", highlightStat: "Verified GBP + Mobile Website", featured: false, features: ["Verified GBP + Custom Website Linking", "Custom Mobile-Friendly Site", "WhatsApp & Maps Integration", "4 Posts/Month & Monthly Reports"] },
+          { badge: "★ VIP PRO", name: "Business Pro + 7-Day Data", tagline: "Weekly Analytics & Max Growth", setupText: "₹5,999", monthlyText: "₹2,499/mo (No Web: ₹2,999 / ₹1,799/mo)", advanceText: "₹3,000", timeline: "15–30 Days", extraNote: "Domain & Hosting charges separate for website plan. Includes 7-day WhatsApp analytics.", highlightStat: "7-Day WhatsApp Analytics + Full Setup", featured: true, features: ["Custom Website + Full GBP Setup", "7-Day Performance Analytics (WhatsApp)", "Weekly Optimization (Calls & Directions)", "Priority 24/7 Tech & Backup Support"] }
         ]
       },
       {
-        id: "dairy",
-        cleanName: "Smart Dairy Suite",
-        label: "🥛 Smart Dairy Suite",
+        id: "dairy", cleanName: "Smart Dairy Suite", label: "🥛 Smart Dairy Suite",
         bannerLeft: "Smart Dairy Management, WhatsApp Automation & Farmer Analytics",
         bannerRight: "Valid up to 100 Farmers • 50% Advance on Setup",
         footerNote: "DAIRY NOTE: All plans are valid up to 100 farmers. Extra nominal charges apply above 100 farmers.",
         plans: [
-          {
-            badge: "PACK 1",
-            name: "Basic Data Collection",
-            tagline: "Self-Managed",
-            setupText: "₹1,499",
-            monthlyText: "One-Time Setup",
-            advanceText: "₹750",
-            timeline: "3–5 Days",
-            extraNote: "Valid up to 100 farmers. Extra charges apply above 100 farmers.",
-            highlightStat: "Valid up to 100 Farmers",
-            featured: false,
-            features: [
-              "Automated Dairy Records (Google Sheet)",
-              "Auto Feed, Rate & Credit/Debit Formula",
-              "Cell-Locked Error-Free Layout",
-              "Valid up to 100 Farmers"
-            ]
-          },
-          {
-            badge: "PACK 2",
-            name: "Smart Data Sheet",
-            tagline: "Managed by Tech Astraa",
-            setupText: "₹2,499",
-            monthlyText: "₹699/mo",
-            advanceText: "₹1,250",
-            timeline: "5–7 Days",
-            extraNote: "Includes daily/weekly ledger entry by our team (up to 100 farmers).",
-            highlightStat: "Daily/Weekly Data Entry Included",
-            featured: false,
-            features: [
-              "Full Sheet + Daily/Weekly Data Entry",
-              "Clean Payment Cycle Summaries",
-              "Zero Headache Ledger Management",
-              "Valid up to 100 Farmers"
-            ]
-          },
-          {
-            badge: "PACK 3",
-            name: "WhatsApp Auto-Receipt",
-            tagline: "Automation Setup (Self-Send)",
-            setupText: "₹1,999",
-            monthlyText: "One-Time Setup",
-            advanceText: "₹1,000",
-            timeline: "5–7 Days",
-            extraNote: "1-click WhatsApp milk & balance slip format for dairy owners.",
-            highlightStat: "Instant Milk & Balance Slip Format",
-            featured: false,
-            features: [
-              "Automated Sheet + WhatsApp Parchi Setup",
-              "Instant Milk & Balance Slip Format",
-              "Easy 1-Click Send for Dairy Owner",
-              "Valid up to 100 Farmers"
-            ]
-          },
-          {
-            badge: "PACK 4",
-            name: "WhatsApp Auto-Managed",
-            tagline: "Full Data + Message Handling",
-            setupText: "₹2,999",
-            monthlyText: "₹1,299/mo",
-            advanceText: "₹1,500",
-            timeline: "7–10 Days",
-            extraNote: "Full data entry & automated farmer WhatsApp receipts handled by Tech Astraa.",
-            highlightStat: "Complete Entry + WhatsApp Receipts",
-            featured: false,
-            features: [
-              "Complete Data Entry & Ledger Handling",
-              "Automated WhatsApp Receipts Sent by Us",
-              "Timely Payment & Balance Alerts",
-              "Valid up to 100 Farmers (Extra above 100)"
-            ]
-          },
-          {
-            badge: "★ VIP DAIRY SUITE",
-            name: "Ultra Pro Dairy Suite",
-            tagline: "All-in-One Automation + Full Handling",
-            setupText: "₹4,999",
-            monthlyText: "₹1,999/mo",
-            advanceText: "₹2,500",
-            timeline: "10–15 Days",
-            extraNote: "Complete dairy management + Best Kisan Leaderboard & Profit Dashboard.",
-            highlightStat: "Best Kisan Leaderboard + Profit Dashboard",
-            featured: true,
-            features: [
-              "100% Data Entry + WhatsApp Automation Handled",
-              "Best Kisan Leaderboard & Prize Pool Tracker",
-              "7-Day & Monthly Dairy Profit Dashboard",
-              "Priority Support & Backup (Up to 100 Farmers)"
-            ]
-          }
+          { badge: "PACK 1", name: "Basic Data Collection", tagline: "Self-Managed", setupText: "₹1,499", monthlyText: "One-Time Setup", advanceText: "₹750", timeline: "3–5 Days", extraNote: "Valid up to 100 farmers. Extra charges apply above 100 farmers.", highlightStat: "Valid up to 100 Farmers", featured: false, features: ["Automated Dairy Records (Google Sheet)", "Auto Feed, Rate & Credit/Debit Formula", "Cell-Locked Error-Free Layout", "Valid up to 100 Farmers"] },
+          { badge: "PACK 2", name: "Smart Data Sheet", tagline: "Managed by Tech Astraa", setupText: "₹2,499", monthlyText: "₹699/mo", advanceText: "₹1,250", timeline: "5–7 Days", extraNote: "Includes daily/weekly ledger entry by our team (up to 100 farmers).", highlightStat: "Daily/Weekly Data Entry Included", featured: false, features: ["Full Sheet + Daily/Weekly Data Entry", "Clean Payment Cycle Summaries", "Zero Headache Ledger Management", "Valid up to 100 Farmers"] },
+          { badge: "PACK 3", name: "WhatsApp Auto-Receipt", tagline: "Automation Setup (Self-Send)", setupText: "₹1,999", monthlyText: "One-Time Setup", advanceText: "₹1,000", timeline: "5–7 Days", extraNote: "1-click WhatsApp milk & balance slip format for dairy owners.", highlightStat: "Instant Milk & Balance Slip Format", featured: false, features: ["Automated Sheet + WhatsApp Parchi Setup", "Instant Milk & Balance Slip Format", "Easy 1-Click Send for Dairy Owner", "Valid up to 100 Farmers"] },
+          { badge: "PACK 4", name: "WhatsApp Auto-Managed", tagline: "Full Data + Message Handling", setupText: "₹2,999", monthlyText: "₹1,299/mo", advanceText: "₹1,500", timeline: "7–10 Days", extraNote: "Full data entry & automated farmer WhatsApp receipts handled by Tech Astraa.", highlightStat: "Complete Entry + WhatsApp Receipts", featured: false, features: ["Complete Data Entry & Ledger Handling", "Automated WhatsApp Receipts Sent by Us", "Timely Payment & Balance Alerts", "Valid up to 100 Farmers (Extra above 100)"] },
+          { badge: "★ VIP DAIRY SUITE", name: "Ultra Pro Dairy Suite", tagline: "All-in-One Automation + Full Handling", setupText: "₹4,999", monthlyText: "₹1,999/mo", advanceText: "₹2,500", timeline: "10–15 Days", extraNote: "Complete dairy management + Best Kisan Leaderboard & Profit Dashboard.", highlightStat: "Best Kisan Leaderboard + Profit Dashboard", featured: true, features: ["Full Data Entry + WhatsApp Automation Handled", "Best Kisan Leaderboard & Prize Pool Tracker", "7-Day & Monthly Dairy Profit Dashboard", "Priority Support & Backup (Up to 100 Farmers)"] }
         ]
       },
       {
-        id: "localpacks",
-        cleanName: "Instant Local Growth",
-        label: "🚀 Local Growth",
+        id: "localpacks", cleanName: "Instant Local Growth", label: "🚀 Local Growth",
         bannerLeft: "Instant Local Growth — WhatsApp Catalogs, QR Standees & Lead Ads",
         bannerRight: "50% Advance on Setup • Fast Delivery",
         footerNote: "BEST FOR: Retail Shops, Coaching Centers, Clinics, Salons, Restaurants & Local Showrooms.",
         plans: [
-          {
-            badge: "PACK 1",
-            name: "QR Standee & Digital Card",
-            tagline: "Counter-Ready Print & Digital Setup",
-            setupText: "₹299 – ₹499",
-            monthlyText: "One-Time",
-            advanceText: "₹250",
-            timeline: "1–2 Days",
-            extraNote: "Print-ready high-resolution files + clickable Digital Visiting Card PDF.",
-            highlightStat: "Google 5-Star Review + UPI QR",
-            featured: false,
-            features: [
-              "Google 5-Star Review QR Standee Design",
-              "Direct WhatsApp Chat & UPI QR Card",
-              "Clickable Digital Visiting Card PDF",
-              "Print-Ready High-Resolution Files"
-            ]
-          },
-          {
-            badge: "PACK 2",
-            name: "Festival & Offer Posters",
-            tagline: "Social Media & Status Branding",
-            setupText: "₹799",
-            monthlyText: "10 Posters Pack",
-            advanceText: "₹400",
-            timeline: "24–48 Hours",
-            extraNote: "Fast 24-hour delivery with your shop logo, phone & address branding.",
-            highlightStat: "Fast 24-Hour Delivery",
-            featured: false,
-            features: [
-              "10 Custom Offer & Festival Posters",
-              "Your Shop Logo, Address & Phone Branding",
-              "Ready for WhatsApp Status & Instagram",
-              "Fast 24-Hour Delivery"
-            ]
-          },
-          {
-            badge: "PACK 3",
-            name: "WhatsApp Business & Catalog",
-            tagline: "Turn WhatsApp Into Mini-Store",
-            setupText: "₹999",
-            monthlyText: "One-Time Setup",
-            advanceText: "₹500",
-            timeline: "2–3 Days",
-            extraNote: "Up to 25 products/services uploaded with shareable store link.",
-            highlightStat: "Up to 25 Products / Services Catalog",
-            featured: false,
-            features: [
-              "Professional WhatsApp Business Profile",
-              "Up to 25 Products / Services Catalog",
-              "Auto-Greeting & Quick Reply Setup",
-              "Direct Shareable Store Link"
-            ]
-          },
-          {
-            badge: "★ VIP GROWTH",
-            name: "Local Lead Ads",
-            tagline: "Meta & Google Local Call Campaigns",
-            setupText: "₹2,500",
-            monthlyText: "₹2,500/mo (Ad Budget Separate)",
-            advanceText: "₹1,250",
-            timeline: "3–5 Days",
-            extraNote: "Meta/Google Ad spend budget is paid separately directly to the platform.",
-            highlightStat: "Targeted Local Area Call & Lead Ads",
-            featured: true,
-            features: [
-              "Targeted Local Area Call & Lead Ads",
-              "Instagram, Facebook & Google Search Ads",
-              "Custom Ad Creative & Audience Setup",
-              "Weekly Lead & Performance Report"
-            ]
-          }
+          { badge: "PACK 1", name: "QR Standee & Digital Card", tagline: "Counter-Ready Print & Digital Setup", setupText: "₹299 – ₹499", monthlyText: "One-Time", advanceText: "₹250", timeline: "1–2 Days", extraNote: "Print-ready high-resolution files + clickable Digital Visiting Card PDF.", highlightStat: "Google Review + WhatsApp & UPI QR", featured: false, features: ["Google Review QR Standee Design", "Direct WhatsApp Chat & UPI QR Card", "Clickable Digital Visiting Card PDF", "Print-Ready High-Resolution Files"] },
+          { badge: "PACK 2", name: "Festival & Offer Posters", tagline: "Social Media & Status Branding", setupText: "₹799", monthlyText: "10 Posters Pack", advanceText: "₹400", timeline: "24–48 Hours", extraNote: "Fast 24–48 hour delivery with your shop logo, phone & address branding.", highlightStat: "Fast 24–48 Hour Delivery", featured: false, features: ["10 Custom Offer & Festival Posters", "Your Shop Logo, Address & Phone Branding", "Ready for WhatsApp Status & Instagram", "Fast 24–48 Hour Delivery"] },
+          { badge: "PACK 3", name: "WhatsApp Business & Catalog", tagline: "Turn WhatsApp Into Mini-Store", setupText: "₹999", monthlyText: "One-Time Setup", advanceText: "₹500", timeline: "2–3 Days", extraNote: "Up to 25 products/services uploaded with shareable store link.", highlightStat: "Up to 25 Products / Services Catalog", featured: false, features: ["Professional WhatsApp Business Profile", "Up to 25 Products / Services Catalog", "Auto-Greeting & Quick Reply Setup", "Direct Shareable Store Link"] },
+          { badge: "★ VIP GROWTH", name: "Local Lead Ads", tagline: "Meta & Google Local Call Campaigns", setupText: "₹2,500", monthlyText: "₹2,500/mo (Ad Budget Separate)", advanceText: "₹1,250", timeline: "3–5 Days", extraNote: "Meta/Google Ad spend budget is paid separately directly to the platform.", highlightStat: "Targeted Local Area Call & Lead Ads", featured: true, features: ["Targeted Local Area Call & Lead Ads", "Instagram, Facebook & Google Search Ads", "Custom Ad Creative & Audience Setup", "Weekly Lead & Performance Report"] }
+        ]
+      },
+      {
+        id: "custom", cleanName: "Custom AI Logic", label: "🧠 Custom AI Logic",
+        bannerLeft: "Bring Any Business Problem — Custom AI, Dashboards & Content Systems",
+        bannerRight: "01 Jan 2027 Launch • Scoped Per Problem",
+        footerNote: "LOGIC BUILDER RULE: Every workflow is scoped to your exact bottleneck—pricing below is indicative and confirmed after your quick WhatsApp brief.",
+        plans: [
+          { badge: "NEW • PACK 1", name: "AI Reel Caption & Content Setup", tagline: "Creators & Business Pages", setupText: "₹1,499", monthlyText: "One-Time Setup (Support Optional)", advanceText: "₹750", timeline: "3–5 Days", extraNote: "Indicative starting price. Covers custom Hindi/Hinglish/English caption workflow & branded templates.", highlightStat: "Hindi, Hinglish & English Workflows", featured: false, features: ["Mobile-Friendly Caption & Style Workflow", "Branded Reel Cover & Text Templates", "Batch Scripting Prompt Pack (AI)", "Quick Posting & Hashtag Checklist"] },
+          { badge: "NEW • PACK 2", name: "Appointment & Queue Bot", tagline: "Clinics, Salons & Coaching", setupText: "₹2,499", monthlyText: "₹699/mo (Optional)", advanceText: "₹1,250", timeline: "5–10 Days", extraNote: "Indicative starting price. Connects booking form/WhatsApp with live daily slot sheet.", highlightStat: "Automated Bookings & Reminders", featured: false, features: ["WhatsApp Slot Booking & Token Slip", "Live Daily Schedule Google Sheet", "Auto Confirmation & Follow-Up Alerts", "No-Show Reminder Workflow"] },
+          { badge: "NEW • PACK 3", name: "Custom Sheet / Web CRM", tagline: "Replace Registers & Messy Excel", setupText: "₹3,499", monthlyText: "₹799/mo (Optional)", advanceText: "₹1,750", timeline: "7–14 Days", extraNote: "Indicative starting price. Ideal for showrooms, shops & distributors tracking stock/leads/bills.", highlightStat: "Batch PDFs + Live Profit & Lead View", featured: false, features: ["Tailored Lead, Stock & Payment Tracker", "One-Click Batch PDF Slips to Drive", "Protected Formulas & Clean Entry View", "Weekly / Monthly Summary Dashboard"] },
+          { badge: "★ FLAGSHIP LOGIC", name: "Bring Any Problem — Custom Build", tagline: "End-to-End AI + Automation Architecture", setupText: "₹2,999+", monthlyText: "Scoped After Requirement", advanceText: "50% Post-Scope", timeline: "7–30 Days (Depends on Scope)", extraNote: "Share your bottleneck first—exact price, AI API cost (if any), and delivery days are locked before work starts.", highlightStat: "Built Specifically for Your Bottleneck", featured: true, features: ["Problem Audit & AI Logic Blueprint", "Custom Code + Apps Script + n8n Stack", "Connected to WhatsApp, Sheets or Web", "Tested Handover + Usage Walkthrough"] }
         ]
       }
     ];
@@ -1142,22 +1636,9 @@
     let activeCategoryId = "voice";
 
     function renderTabs() {
-      const tabsContainer = document.getElementById("category-tabs");
-      tabsContainer.innerHTML = PRICING_DATA.map(cat => {
+      document.getElementById("category-tabs").innerHTML = PRICING_DATA.map(cat => {
         const isActive = cat.id === activeCategoryId;
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.id}')"
-            class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-sm font-bold transition ${
-              isActive
-                ? "bg-darkaubergine text-white shadow-lg ring-2 ring-marigold"
-                : "glass-pill text-aubergine hover:bg-white"
-            }"
-          >
-            ${cat.label}
-          </button>
-        `;
+        return `<button type="button" aria-pressed="${isActive}" onclick="selectCategory('${cat.id}')" class="w-full px-2.5 sm:px-3.5 py-2.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold truncate ${isActive ? "tab-active" : "tab-inactive"}">${cat.label}</button>`;
       }).join("");
     }
 
@@ -1170,11 +1651,9 @@
     function renderPlans() {
       const category = PRICING_DATA.find(c => c.id === activeCategoryId);
       if (!category) return;
-
       document.getElementById("category-banner").innerHTML = `
         <div class="font-display font-bold text-[13px] sm:text-base text-aubergine leading-snug">${category.bannerLeft}</div>
-        <div class="font-mono text-[10px] sm:text-[11px] font-semibold bg-marigold/20 text-aubergine px-3 py-1 rounded-full border border-marigold/40 shrink-0">${category.bannerRight}</div>
-      `;
+        <div class="font-mono text-[10px] sm:text-[11px] font-semibold bg-marigold/[0.15] text-aubergine px-3 py-1 rounded-full border border-marigold/40 shrink-0">${category.bannerRight}</div>`;
       document.getElementById("category-footer-note").textContent = category.footerNote;
 
       const grid = document.getElementById("plans-grid");
@@ -1185,73 +1664,34 @@
       grid.innerHTML = category.plans.map((plan, index) => {
         const isVip = plan.featured;
         return `
-          <div class="${isVip ? "plan-vip" : "glass-panel"} rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1.5 relative">
+          <div class="${isVip ? "plan-vip" : "glass-panel"} rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1 relative">
             <div>
-              <!-- Top Badge (Days hidden on card; shown only in Select Plan modal) -->
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-[10px] font-bold px-3 py-1 rounded-full ${
-                  isVip
-                    ? "bg-gradient-to-r from-[#FFAE19] to-[#FF9E00] text-darkaubergine shadow-sm"
-                    : "bg-aubergine/10 text-aubergine"
-                }">${plan.badge}</span>
+                <span class="font-mono text-[10px] font-bold px-3 py-1 rounded-full ${isVip ? "bg-gradient-to-r from-[#F09C12] to-[#D98200] text-darkaubergine shadow-sm" : "bg-aubergine/10 text-aubergine"}">${plan.badge}</span>
               </div>
-
-              <!-- Plan Name & Tagline -->
               <h3 class="font-display font-bold text-lg sm:text-xl leading-snug mb-1 text-aubergine">${plan.name}</h3>
               <p class="text-xs mb-3.5 text-mutedaubergine leading-snug">${plan.tagline}</p>
-
-              <!-- Mobile-Friendly Price Block -->
-              <div class="rounded-2xl p-3.5 mb-3.5 ${
-                isVip
-                  ? "bg-marigold/12 border border-marigold/45"
-                  : "bg-white/85 border border-aubergine/10"
-              }">
+              <div class="rounded-2xl p-3.5 mb-3.5 ${isVip ? "bg-marigold/[0.12] border border-marigold/45" : "bg-white/90 border border-aubergine/12"}">
                 <div class="font-display font-bold text-xl sm:text-2xl leading-tight break-words text-aubergine">${plan.setupText}</div>
                 <div class="font-mono text-[11px] font-medium mt-1 text-mutedaubergine leading-snug">Setup • ${plan.monthlyText}</div>
               </div>
-
-              <!-- Highlight Stat Pill -->
-              <div class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl mb-4 text-center leading-snug ${
-                isVip
-                  ? "bg-marigold/20 text-aubergine border border-marigold/45"
-                  : "bg-marigold/12 text-aubergine border border-marigold/25"
-              }">
+              <div class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl mb-4 text-center leading-snug ${isVip ? "bg-marigold/[0.16] text-aubergine border border-marigold/45" : "bg-marigold/[0.10] text-aubergine border border-marigold/30"}">
                 ⚡ ${plan.highlightStat}
               </div>
-
-              <!-- Mobile-Friendly Feature Checklist -->
               <ul class="space-y-2 text-[13px] sm:text-xs mb-5 sm:mb-6 text-aubergine/90 leading-relaxed">
-                ${plan.features.map(f => `
-                  <li class="flex items-start gap-2">
-                    <span class="text-marigold font-bold shrink-0">✓</span>
-                    <span>${f}</span>
-                  </li>
-                `).join("")}
+                ${plan.features.map(f => `<li class="flex items-start gap-2"><span class="text-deepgold font-bold shrink-0">✓</span><span>${f}</span></li>`).join("")}
               </ul>
             </div>
-
-            <!-- Select Plan Button -->
-            <button
-              type="button"
-              onclick="openBookingModal('${category.id}', ${index})"
-              class="ripple-btn w-full py-3 px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${
-                isVip
-                  ? "btn-marigold"
-                  : "bg-darkaubergine text-white hover:bg-aubergine shadow-md"
-              }"
-            >
-              <span>Select Plan</span>
-              <span>→</span>
+            <button type="button" onclick="openBookingModal('${category.id}', ${index})" class="w-full py-3 px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 ${isVip ? "btn-marigold" : "btn-aubergine"}">
+              <span>Select Plan</span><span>→</span>
             </button>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     function openBookingModal(catId, planIdx) {
       const category = PRICING_DATA.find(c => c.id === catId);
       const plan = category.plans[planIdx];
-
       document.getElementById("modal-plan-title").textContent = plan.name;
       document.getElementById("modal-plan-cat").textContent = category.label;
       document.getElementById("modal-full-price").textContent = plan.setupText;
@@ -1260,60 +1700,76 @@
       document.getElementById("modal-advance-price").textContent = plan.advanceText;
       document.getElementById("modal-extra-note").textContent = "Note: " + plan.extraNote;
 
-      // Short, clean 3-line inquiry so your WhatsApp automation sends the exact matching reply
       const waMessage = `Hi Sarthak! I want to book the following service from Tech Astraa:\n\n- Category: ${category.cleanName}\n- Selected Plan: ${plan.name}\n- Package Price: ${plan.setupText} (${plan.monthlyText})`;
-
       document.getElementById("modal-wa-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
 
       const modal = document.getElementById("booking-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
-      document.body.style.overflow = "hidden";
+      syncBodyScrollLock();
     }
 
     function closeBookingModal() {
       const modal = document.getElementById("booking-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-      document.body.style.overflow = "";
+      syncBodyScrollLock();
     }
 
     function handleBackdropClick(e) {
       if (e.target.id === "booking-modal") closeBookingModal();
     }
 
-    // Initialize Page
+    function sendCustomProblem(e) {
+      e.preventDefault();
+      const input = document.getElementById("custom-problem-input");
+      const problem = input.value.trim();
+      if (!problem) return;
+      const text = `Hi Sarthak! I visited Tech Astraa (01 Jan 2027 Launch) and want a custom AI/automation solution for this problem:\n\n"${problem}"`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      input.value = "";
+    }
+
+    // INIT ALL
     document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("copyright-year").textContent = new Date().getFullYear();
+      renderLaunchSlots();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      triggerBotDemo("price");
+      initCompareSlider();
+      const calcSlider = document.getElementById("calc-volume");
+      if (calcSlider) calcSlider.addEventListener("input", updateCalculator);
+      updateCalculator();
       renderTabs();
       renderPlans();
 
-      // Scroll Reveal Observer
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-          }
-        });
-      }, { threshold: 0.15 });
-
-      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-      // Ripple Click Effect
-      document.addEventListener("click", function (e) {
-        const btn = e.target.closest(".ripple-btn");
-        if (!btn) return;
-        const rect = btn.getBoundingClientRect();
-        const circle = document.createElement("span");
-        const diameter = Math.max(rect.width, rect.height);
-        const radius = diameter / 2;
-        circle.style.width = circle.style.height = `${diameter}px`;
-        circle.style.left = `${e.clientX - rect.left - radius}px`;
-        circle.style.top = `${e.clientY - rect.top - radius}px`;
-        circle.classList.add("ripple-wave");
-        const prev = btn.querySelector(".ripple-wave");
-        if (prev) prev.remove();
-        btn.appendChild(circle);
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const intro = document.getElementById("launch-intro");
+        if (intro && !intro.classList.contains("hidden-intro") && !intro.classList.contains("curtain-open")) {
+          finishIntroNow();
+          return;
+        }
+        const modal = document.getElementById("booking-modal");
+        if (modal && !modal.classList.contains("hidden")) closeBookingModal();
       });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("active"));
+      }
+
+      playLaunchIntro();
     });
   </script>
 </body>
